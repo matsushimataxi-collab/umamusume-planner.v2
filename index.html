@@ -1657,7 +1657,7 @@
         // 凸数 > 編成表のカード > 脚質・距離の指定 > スキルから見た距離・脚質の向き > 元からの一覧 の順で優先
         const fit = c => (lbOf(c.id) || 0) * 100 + (s.want && c.id === s.want.id ? 50 : 0)
           + (c.style ? 10 : 0) + (c.dist ? 10 : 0) + ((c.aptDist || []).includes(dist) ? 5 : 0)
-          + ((c.aptStyle || []).includes(style) ? 3 : 0) + (c.opt ? 0 : 2);
+          + ((c.aptStyle || []).includes(style) ? 3 : 0) + (c.opt ? 0 : 2) + ((scn.prefer || []).includes(c.id) ? 8 : 0);
         s.card = cards.filter(c => c.type === s.type && !used.has(c.name) && !blocked(c)
           && !cardMissing(c.id)
           && (c.type !== "友人" || required.includes(c.id))
@@ -1665,7 +1665,21 @@
           .sort((a, b) => fit(b) - fit(a))[0];
         if (s.card) used.add(s.card.name);
       });
-      return { slots, listed: !!listed, required };
+      // それでも空いた枠は、このシナリオのタイプ構成にあるほかのタイプから凸の多いカードで埋める（6枠を空けない）
+      const sameScore = c => (lbOf(c.id) || 0) * 100 + (c.style ? 10 : 0) + (c.dist ? 10 : 0) + ((c.aptDist || []).includes(dist) ? 5 : 0)
+        + ((c.aptStyle || []).includes(style) ? 3 : 0) + (c.opt ? 0 : 2) + ((scn.prefer || []).includes(c.id) ? 8 : 0);
+      const okTypes = [...new Set(types.filter(t => t !== "友人" && t !== "グループ"))];
+      slots.forEach(s => {
+        if (s.card) return;
+        const pool = cards.filter(c => !used.has(c.name) && !blocked(c) && !cardMissing(c.id)
+          && c.type !== "友人" && c.type !== "グループ"
+          && (!c.style || c.style === style) && (!c.dist || c.dist === dist));
+        const pick = (okTypes.length ? pool.filter(c => okTypes.includes(c.type)) : []).sort((a, b) => sameScore(b) - sameScore(a))[0]
+          || pool.sort((a, b) => sameScore(b) - sameScore(a))[0];
+        if (pick) { s.card = pick; s.sub = true; used.add(pick.name); }
+      });
+      const lacking = required.map(find).filter(c => c && !slots.some(s => s.card && s.card.id === c.id));
+      return { slots, listed: !!listed, required, lacking };
     }
 
     const GATE = [["#fff", "#111"], ["#1a1a1a", "#fff"], ["#d9222a", "#fff"], ["#1f5fc4", "#fff"], ["#ffd92e", "#111"], ["#1c9a4b", "#fff"]];
@@ -1695,14 +1709,19 @@
           d.required.includes(c.id) ? `<span class="tag ok">必須</span>` : "",
           s.rent ? `<span class="tag red">レンタル</span>` : "",
           !s.rent && lbOf(c.id) !== null ? `<span class="tag">${lbOf(c.id)}凸</span>` : "",
-          s.want && s.want.id !== c.id ? `<span class="tag">${escapeHtml(s.want.name)}の代わり</span>` : ""
+          s.want && s.want.id !== c.id ? `<span class="tag">${escapeHtml(s.want.name)}の代わり</span>` : "",
+          s.sub && !s.want ? `<span class="tag red">${escapeHtml(s.type)}枠の代わり</span>` : ""
         ].join("");
         return `<div class="deck-row">${no}<div><strong>${escapeHtml(c.name)}</strong>${c.title ? `<div class="muted">${escapeHtml(c.title)}</div>` : ""}<div class="tag-row">${tags}</div></div>${s.rent ? "<span></span>" : `<button class="btn-secondary btn-sm" data-miss="${escapeHtml(c.id)}">持ってない</button>`}</div>`;
       }).join("");
 
       const T = state.prefs.targetUma.trim(), budget = scn.budget?.[dist];
+      const isNew = scn.id === DATA.scenarios[0]?.id;
       byId("supNote").innerHTML = [
+        `<strong>シナリオ：${escapeHtml(scn.name)}</strong>${isNew ? "（いま一番新しいシナリオ）" : ""}${scn.released ? `　${escapeHtml(scn.released)}から` : ""}`,
         scn.note && escapeHtml(scn.note),
+        d.lacking.length && `<strong>${d.lacking.map(c => escapeHtml(c.name)).join("・")}を持っていないので、その枠はほかのカードで埋めています。</strong>${scn.requiredNote ? escapeHtml(scn.requiredNote) : ""}「レンタル」をオンにすると、フレンドから借りる前提で組みます。`,
+        d.slots.some(s => s.sub) && "タイプ構成どおりのカードが足りない枠は、同じシナリオで使うほかのタイプから凸の多いカードを入れています。",
         d.listed ? "攻略サイトに載っている編成です。完凸前提の評価です。" : "この条件の掲載編成がないため、6枠のタイプ構成から自動で組んでいます。",
         T && `育成ウマ娘（${escapeHtml(T)}）と同じキャラのサポカは外しています。`,
         budget && `<strong>無課金・微課金向け</strong><br>${escapeHtml(budget)}`,
