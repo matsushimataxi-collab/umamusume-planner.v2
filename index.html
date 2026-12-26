@@ -325,6 +325,39 @@
     .plan-step { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
     .plan-step button { margin-top: 6px; }
     .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px; padding: 4px; }
+    .seg button { background: transparent; color: var(--muted); padding: 10px 6px; font-size: 14px; }
+    .seg button[aria-pressed=true] { background: var(--surface); color: var(--primary); box-shadow: 0 1px 4px rgba(24,26,32,.12); }
+    .seg.three { grid-template-columns: repeat(3, 1fr); }
+    .seg.three button { font-size: 12px; padding: 8px 4px; }
+    .guide { background: #eff4ff; border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.6; color: var(--text); }
+    .guide ol { margin: 4px 0 0; padding-left: 1.3em; }
+    .guide b { color: var(--primary); }
+    .stars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .stars button { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 10px 0; font-size: 14px; }
+    .stars button[aria-pressed=true] { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .hint { font-size: 12px; font-weight: 500; color: var(--warn); }
+    .field-help { font-size: 12px; font-weight: 500; color: var(--muted); }
+    .own-count { display: flex; align-items: baseline; gap: 6px; margin: 14px 0 6px; font-weight: 700; font-size: 13px; color: var(--muted); }
+    .own-count strong { font-size: 28px; color: var(--ok); line-height: 1; }
+    .meter { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+    .meter i { display: block; height: 100%; background: var(--ok); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+    .chips button { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; font-size: 12px; border-radius: 999px; }
+    .chips button[aria-pressed=true] { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .bulk { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+    .ck { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+    .ck.cards { grid-template-columns: minmax(0, 1fr); }
+    .ck button { display: flex; align-items: center; gap: 10px; text-align: left; background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 10px; font-size: 14px; line-height: 1.3; min-height: 46px; }
+    .ck button::before { content: "✓"; flex: none; width: 24px; height: 24px; display: grid; place-items: center; border: 2px solid var(--border); border-radius: 7px; color: transparent; font-weight: 800; }
+    .ck button[aria-pressed=true] { border-color: #bbf7d0; background: #f0fdf4; }
+    .ck button[aria-pressed=true]::before { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .ck button[aria-pressed=false] { color: var(--muted); }
+    .ck .nm { flex: 1; min-width: 0; }
+    .ck .nm small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+    .own-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--surface-2); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; font-weight: 700; }
+    .toast.act { pointer-events: auto; white-space: normal; width: max-content; max-width: calc(100% - 24px); display: flex; align-items: center; gap: 10px; border-radius: 14px; padding: 8px 8px 8px 14px; }
+    .toast button { background: #fff; color: #181a20; padding: 7px 12px; font-size: 12px; border-radius: 10px; flex: none; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -383,7 +416,7 @@
       <div class="card">
         <div class="card-title">
           <span>おすすめ組み合わせ（Top 5）</span>
-          <span class="muted" id="poolSummary">フレンド0 / 手持ち0</span>
+          <span class="muted" id="poolSummary">自分0 / フレンド0</span>
         </div>
         <div id="calcResults"></div>
       </div>
@@ -399,17 +432,45 @@
       </div>
     </section>
 
-    <!-- TAB 2: フレンド因子 -->
-    <section id="tab-friends" class="hidden">
+    <!-- TAB 2: 因子登録（自分の因子・フレンドの因子） -->
+    <section id="tab-factors" class="hidden">
       <div class="card">
-        <div class="card-title">
-          <span>フレンド因子（レンタル枠）</span>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-secondary btn-sm" id="btnPasteFriend">一括貼付</button>
-            <button class="btn-primary btn-sm" id="btnAddFriend">+ 追加</button>
-          </div>
+        <div class="card-title"><span>因子を登録</span></div>
+        <div class="guide">「おすすめ組み合わせ」は、<b>自分の因子</b>1人と<b>フレンドの因子</b>1人を組み合わせて点数を出します。両方に1人以上登録してください。
+          <ol><li><b>自分の因子</b>: 殿堂入りした自分のウマ娘の因子</li><li><b>フレンドの因子</b>: レンタルで借りたい人のウマ娘の因子</li></ol>
         </div>
+        <div class="seg" role="group" aria-label="登録する因子" style="margin-top:12px;">
+          <button id="fkMine" data-fk="mine"></button>
+          <button id="fkFriends" data-fk="friends"></button>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button class="btn-primary" id="btnAddFactor" style="flex:1;">+ 1人登録する</button>
+          <button class="btn-secondary" id="btnPasteFactor" style="flex:1;">文章から読み取る</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span id="factorListTitle"></span></div>
+        <div id="mineList"></div>
         <div id="friendList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 持ってるウマ娘・サポカ -->
+    <section id="tab-own" class="hidden">
+      <div class="card">
+        <div class="card-title"><span>持ってるウマ娘・サポカ</span></div>
+        <div class="guide">持っているものに<b>チェック</b>を付けます。チェックがないウマ娘・サポカは、育成プラン・イベント・サポカ編成の候補から外れます。最初は全部にチェックが付いているので、持っていないものだけ外してください。</div>
+        <div class="seg" role="group" aria-label="登録するもの" style="margin-top:12px;">
+          <button id="okUma" data-ok="u"></button>
+          <button id="okCard" data-ok="c"></button>
+        </div>
+        <div class="own-count" id="ownCount"></div>
+        <div class="meter"><i id="ownMeter"></i></div>
+        <input type="search" id="ownQ" style="margin-top:12px;" />
+        <div class="chips" id="ownTypes" role="group" aria-label="タイプ"></div>
+        <div class="seg three" id="ownFilter" role="group" aria-label="表示" style="margin-top:10px;"></div>
+        <div class="bulk"><button class="btn-secondary btn-sm" id="ownAll"></button><button class="btn-secondary btn-sm" id="ownNone"></button></div>
+        <div class="ck" id="ownList"></div>
       </div>
     </section>
 
@@ -435,10 +496,11 @@
             <select id="supStyle"><option>逃げ</option><option>先行</option><option>差し</option><option>追込</option></select>
           </label>
         </div>
+        <div id="supOwn" class="own-bar" style="margin:12px 0 0;"></div>
         <div id="supDeck" style="margin-top:12px;"></div>
         <label class="check"><input type="checkbox" id="supRent" />持っていないカード1枚をレンタルで使う</label>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-          <button class="btn-secondary btn-sm" id="btnSupReset">「持ってない」を取り消す</button>
+          <button class="btn-secondary btn-sm" id="btnSupReset">持ってるサポカを見直す</button>
           <button class="btn-danger btn-sm hidden" id="btnDelScenario">このシナリオを削除</button>
         </div>
       </div>
@@ -448,19 +510,6 @@
       </div>
     </section>
 
-    <!-- TAB 3: 手持ち因子 -->
-    <section id="tab-mine" class="hidden">
-      <div class="card">
-        <div class="card-title">
-          <span>手持ち因子（自前・殿堂入り）</span>
-          <div style="display:flex; gap:6px;">
-            <button class="btn-secondary btn-sm" id="btnPasteMine">一括貼付</button>
-            <button class="btn-primary btn-sm" id="btnAddMine">+ 追加</button>
-          </div>
-        </div>
-        <div id="mineList"></div>
-      </div>
-    </section>
   </main>
 
   <nav class="bottom-nav">
@@ -468,13 +517,13 @@
       <span>計算</span>
       <strong>配合計算</strong>
     </button>
-    <button class="nav-btn" data-tab="friends">
+    <button class="nav-btn" data-tab="factors">
       <span>登録</span>
-      <strong>フレンド枠</strong>
+      <strong>因子</strong>
     </button>
-    <button class="nav-btn" data-tab="mine">
+    <button class="nav-btn" data-tab="own">
       <span>登録</span>
-      <strong>手持ち枠</strong>
+      <strong>持ってる</strong>
     </button>
     <button class="nav-btn" data-tab="support">
       <span>編成</span>
@@ -495,8 +544,9 @@
       </div>
       <div class="grid-2">
         <label>
-          ウマ娘名
-          <input type="text" id="fName" list="umaNames" placeholder="例：マルゼンスキー" />
+          ウマ娘名（必須）
+          <input type="text" id="fName" list="umaNames" placeholder="例：マルゼンスキー" autocomplete="off" />
+          <span class="hint hidden" id="fNameHint">相性データにない名前です。このままでも登録できます。</span>
         </label>
         <label id="fIdWrap">
           トレーナーID（任意）
@@ -514,27 +564,35 @@
         </label>
         <label>
           青因子 ★数
-          <select id="fBlueStar">
-            <option value="3">★3</option>
-            <option value="2">★2</option>
-            <option value="1">★1</option>
-          </select>
+          <input type="hidden" id="fBlueStar" value="3" />
+          <div class="stars" data-for="fBlueStar"><button type="button" data-v="1">★1</button><button type="button" data-v="2">★2</button><button type="button" data-v="3">★3</button></div>
         </label>
         <label>
           赤因子（適性）
-          <input type="text" id="fRed" placeholder="例：中距離★3" />
+          <select id="fRedKind"></select>
+        </label>
+        <label id="fRedStarWrap">
+          赤因子 ★数
+          <input type="hidden" id="fRedStar" value="3" />
+          <div class="stars" data-for="fRedStar"><button type="button" data-v="1">★1</button><button type="button" data-v="2">★2</button><button type="button" data-v="3">★3</button></div>
         </label>
         <label>
-          祖父母名（任意・カンマで2人まで）
-          <input type="text" id="fGrand" placeholder="例：シンボリルドルフ, オグリキャップ" />
+          祖父母1（任意）
+          <input type="text" id="fGrand1" list="umaNames" placeholder="例：シンボリルドルフ" autocomplete="off" />
+        </label>
+        <label>
+          祖父母2（任意）
+          <input type="text" id="fGrand2" list="umaNames" placeholder="例：オグリキャップ" autocomplete="off" />
         </label>
       </div>
       <label>
-        白因子（カンマや改行で複数可）
+        白因子（任意・カンマや改行で区切って複数）
         <textarea id="fWhite" placeholder="例：地固め, 中距離直線○, 末脚"></textarea>
+        <span class="field-help">配合計算の「欲しい白因子」と同じ言葉で書くと一致として数えます。</span>
       </label>
-      <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
         <button class="btn-danger btn-sm hidden" id="btnDeleteEntry">削除</button>
+        <button class="btn-secondary hidden" id="btnSaveNext">保存して次を登録</button>
         <button class="btn-primary" id="btnSaveEntry">保存する</button>
       </div>
     </div>
@@ -608,6 +666,7 @@
 
   <script>
     const STORAGE_KEY = "uma_factor_planner_empty_v1";
+    const byId = id => document.getElementById(id);
 
     // 配布用：初期データは完全に空
     const defaultState = () => ({
@@ -664,12 +723,20 @@
       updateSummary();
     }
 
-    function toast(msg) {
+    // undo を渡すと「元に戻す」ボタン付きで少し長めに出す
+    function toast(msg, undo) {
       const el = document.getElementById("toast");
       el.textContent = msg;
+      el.classList.toggle("act", !!undo);
+      if (undo) {
+        const b = document.createElement("button");
+        b.textContent = "元に戻す";
+        b.onclick = () => { el.classList.remove("show", "act"); undo(); };
+        el.appendChild(b);
+      }
       el.classList.add("show");
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove("show"), 1900);
+      toast._t = setTimeout(() => el.classList.remove("show", "act"), undo ? 5000 : 1900);
     }
 
     function escapeHtml(s) {
@@ -690,12 +757,12 @@
       btn.addEventListener("click", () => {
         const tab = btn.dataset.tab;
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
-        ["calc", "friends", "mine", "support", "events"].forEach(t => {
+        ["calc", "factors", "own", "support", "events"].forEach(t => {
           document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
         });
         if (tab === "calc") renderCalc();
-        if (tab === "friends") renderList("friends");
-        if (tab === "mine") renderList("mine");
+        if (tab === "factors") renderFactors();
+        if (tab === "own") renderOwn();
         if (tab === "support") renderSupport();
         if (tab === "events") renderEvents();
       });
@@ -703,46 +770,66 @@
 
     function switchTab(tab) {
       document.querySelector(`.nav-btn[data-tab="${tab}"]`).click();
+      scrollTo(0, 0);
     }
+    // 因子タブを、自分の因子かフレンドの因子を開いた状態で表示
+    let factorKind = "mine";
+    window.goFactor = function(kind) { factorKind = kind; switchTab("factors"); };
+    // 持ってるタブを、ウマ娘かサポカを開いた状態で表示
+    let ownKind = "u", ownFilter = "all", ownType = "all";
+    window.goOwn = function(kind) { if (kind && kind !== ownKind) { ownKind = kind; byId("ownQ").value = ""; } switchTab("own"); };
 
     function updateSummary() {
       document.getElementById("poolSummary").textContent =
-        `フレンド${state.friends.length} / 手持ち${state.mine.length}`;
+        `自分${state.mine.length} / フレンド${state.friends.length}`;
     }
 
     function emptyCardHtml(kind) {
       if (kind === "friends") {
         return `
           <div class="empty-box">
-            <div class="empty-title">フレンド枠がまだ0件です</div>
-            <div class="muted">強い人の因子を登録すると、配合計算のレンタル候補に使われます。</div>
+            <div class="empty-title">フレンドの因子がまだ0人です</div>
+            <div class="muted">レンタルで借りたい人のウマ娘を登録すると、配合計算の相手として使われます。</div>
             <div class="empty-actions">
-              <button class="btn-primary btn-sm" onclick="openEdit('friends', -1)">手動で登録</button>
-              <button class="btn-secondary btn-sm" onclick="openPaste('friends')">一括貼付で登録</button>
+              <button class="btn-primary btn-sm" onclick="openEdit('friends', -1)">+ 1人登録する</button>
+              <button class="btn-secondary btn-sm" onclick="openPaste('friends')">文章から読み取る</button>
             </div>
           </div>`;
       }
       if (kind === "mine") {
         return `
           <div class="empty-box">
-            <div class="empty-title">手持ち枠がまだ0件です</div>
-            <div class="muted">自分の殿堂入りウマ娘を登録すると、相性や被りを判定して配合を計算します。</div>
+            <div class="empty-title">自分の因子がまだ0人です</div>
+            <div class="muted">殿堂入りした自分のウマ娘を登録すると、相性や被りを判定して配合を計算します。</div>
             <div class="empty-actions">
-              <button class="btn-primary btn-sm" onclick="openEdit('mine', -1)">手動で登録</button>
-              <button class="btn-secondary btn-sm" onclick="openPaste('mine')">一括貼付で登録</button>
+              <button class="btn-primary btn-sm" onclick="openEdit('mine', -1)">+ 1人登録する</button>
+              <button class="btn-secondary btn-sm" onclick="openPaste('mine')">文章から読み取る</button>
             </div>
           </div>`;
       }
       return `
         <div class="empty-box">
-          <div class="empty-title">配合を計算するには因子データが必要です</div>
-          <div class="muted">まずは「フレンド枠」と「手持ち枠」に因子を1件以上登録してください。</div>
+          <div class="empty-title">おすすめ組み合わせには因子の登録が必要です</div>
+          <div class="muted">自分の因子 ${state.mine.length}人・フレンドの因子 ${state.friends.length}人。両方に1人以上登録すると、ここに上位5組が出ます。下の「父母からの育成プラン」は登録しなくても使えます。</div>
           <div class="empty-actions">
-            <button class="btn-primary btn-sm" onclick="switchTab('friends')">フレンド枠へ</button>
-            <button class="btn-secondary btn-sm" onclick="switchTab('mine')">手持ち枠へ</button>
+            <button class="${state.mine.length ? "btn-secondary" : "btn-primary"} btn-sm" onclick="goFactor('mine')">自分の因子を登録</button>
+            <button class="${!state.mine.length || state.friends.length ? "btn-secondary" : "btn-primary"} btn-sm" onclick="goFactor('friends')">フレンドの因子を登録</button>
           </div>
         </div>`;
     }
+
+    function renderFactors() {
+      const k = factorKind;
+      byId("fkMine").textContent = `自分の因子 ${state.mine.length}人`;
+      byId("fkFriends").textContent = `フレンドの因子 ${state.friends.length}人`;
+      byId("fkMine").setAttribute("aria-pressed", k === "mine");
+      byId("fkFriends").setAttribute("aria-pressed", k === "friends");
+      byId("factorListTitle").textContent = k === "mine" ? `登録した自分の因子（${state.mine.length}人）` : `登録したフレンドの因子（${state.friends.length}人）`;
+      byId("mineList").classList.toggle("hidden", k !== "mine");
+      byId("friendList").classList.toggle("hidden", k !== "friends");
+      renderList(k);
+    }
+    document.querySelectorAll("[data-fk]").forEach(b => b.onclick = () => { factorKind = b.dataset.fk; renderFactors(); });
 
     function renderList(kind) {
       const list = state[kind];
@@ -751,7 +838,7 @@
         container.innerHTML = emptyCardHtml(kind);
         return;
       }
-      container.innerHTML = list.map((item, idx) => `
+      container.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;">` + list.map((item, idx) => `
         <div class="list-item">
           <div class="list-top">
             <div>
@@ -767,7 +854,7 @@
             ${(item.whites || []).map(w => `<span class="tag">${escapeHtml(w)}</span>`).join("")}
           </div>
         </div>
-      `).join("");
+      `).join("") + `</div>`;
     }
 
     function scorePair(friend, mine, prefs) {
@@ -905,24 +992,63 @@
         name: "", trainerId: "", blueStat: "スピード", blueStar: 3, red: "", grand: "", whites: []
       };
       document.getElementById("editModalTitle").textContent =
-        (kind === "friends" ? "フレンド因子" : "手持ち因子") + (isEdit ? "を編集" : "を登録");
+        (kind === "friends" ? "フレンドの因子" : "自分の因子") + (isEdit ? "を編集" : "を登録");
+      document.getElementById("btnSaveNext").classList.toggle("hidden", isEdit);
       document.getElementById("fIdWrap").classList.toggle("hidden", kind !== "friends");
       document.getElementById("fName").value = item.name || "";
       document.getElementById("fTrainerId").value = item.trainerId || "";
       document.getElementById("fBlueStat").value = item.blueStat || "スピード";
-      document.getElementById("fBlueStar").value = String(item.blueStar || 3);
-      document.getElementById("fRed").value = item.red || "";
-      document.getElementById("fGrand").value = item.grand || "";
+      setStars("fBlueStar", item.blueStar || 3);
+      setRed(item.red || "");
+      const gp = parseWhites(item.grand);
+      document.getElementById("fGrand1").value = gp[0] || "";
+      document.getElementById("fGrand2").value = gp.slice(1).join(", ");
+      nameHint();
       document.getElementById("fWhite").value = (item.whites || []).join(", ");
       document.getElementById("btnDeleteEntry").classList.toggle("hidden", !isEdit);
       document.getElementById("editModal").classList.add("open");
     };
 
-    document.getElementById("btnCloseEdit").onclick = () => document.getElementById("editModal").classList.remove("open");
-    document.getElementById("btnAddFriend").onclick = () => openEdit("friends", -1);
-    document.getElementById("btnAddMine").onclick = () => openEdit("mine", -1);
+    // ★1〜3のボタン
+    function setStars(id, v) {
+      byId(id).value = String(v);
+      document.querySelectorAll(`.stars[data-for="${id}"] button`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === String(v)));
+    }
+    document.querySelectorAll(".stars").forEach(g => g.addEventListener("click", e => {
+      const b = e.target.closest("[data-v]");
+      if (b) setStars(g.dataset.for, b.dataset.v);
+    }));
+    // 赤因子は「種類」と「★数」を選んで、これまでと同じ「中距離★3」の形で保存する
+    const RED_KINDS = ["短距離", "マイル", "中距離", "長距離", "ダート", "芝", "逃げ", "先行", "差し", "追込"];
+    let redKeep = "";
+    function setRed(red) {
+      const m = String(red).trim().match(new RegExp(`^(${RED_KINDS.join("|")})\\s*[★*]?\\s*([1-3])?$`));
+      redKeep = red && !m ? red : "";
+      const sel = byId("fRedKind");
+      sel.innerHTML = `<option value="">なし・不明</option>` + RED_KINDS.map(k => `<option>${k}</option>`).join("")
+        + (redKeep ? `<option value="__keep">そのまま: ${escapeHtml(redKeep)}</option>` : "");
+      sel.value = m ? m[1] : redKeep ? "__keep" : "";
+      setStars("fRedStar", m && m[2] ? m[2] : 3);
+      redStarShow();
+    }
+    const redStarShow = () => byId("fRedStarWrap").classList.toggle("hidden", !RED_KINDS.includes(byId("fRedKind").value));
+    byId("fRedKind").onchange = redStarShow;
+    function readRed() {
+      const k = byId("fRedKind").value;
+      return k === "__keep" ? redKeep : k ? `${k}★${byId("fRedStar").value}` : "";
+    }
+    // 相性データにない名前なら知らせる
+    function nameHint() {
+      const v = byId("fName").value.trim(), all = AFF.names.length ? AFF.names : Object.keys(DATA.relations || {});
+      byId("fNameHint").classList.toggle("hidden", !v || !all.length || all.includes(baseName(v)));
+    }
+    byId("fName").addEventListener("input", nameHint);
 
-    document.getElementById("btnSaveEntry").onclick = () => {
+    document.getElementById("btnCloseEdit").onclick = () => document.getElementById("editModal").classList.remove("open");
+    byId("btnAddFactor").onclick = () => openEdit(factorKind, -1);
+    byId("btnPasteFactor").onclick = () => openPaste(factorKind);
+
+    function saveEntry(next) {
       const name = document.getElementById("fName").value.trim();
       if (!name) return toast("ウマ娘名を入力してください");
       const entry = {
@@ -930,39 +1056,40 @@
         trainerId: document.getElementById("fTrainerId").value.trim(),
         blueStat: document.getElementById("fBlueStat").value,
         blueStar: Number(document.getElementById("fBlueStar").value || 3),
-        red: document.getElementById("fRed").value.trim(),
-        grand: document.getElementById("fGrand").value.trim(),
+        red: readRed(),
+        grand: [byId("fGrand1").value, byId("fGrand2").value].map(x => x.trim()).filter(Boolean).join(", "),
         whites: parseWhites(document.getElementById("fWhite").value)
       };
       const { kind, index } = editContext;
       if (index >= 0) state[kind][index] = entry;
       else state[kind].unshift(entry);
       saveState();
-      renderList(kind);
+      if (factorKind === kind) renderFactors(); else renderList(kind);
+      if (next) { openEdit(kind, -1); toast(`${name}を保存しました。続けて入力できます`); byId("fName").focus(); return; }
       document.getElementById("editModal").classList.remove("open");
       toast("保存しました");
-    };
+    }
+    byId("btnSaveEntry").onclick = () => saveEntry(false);
+    byId("btnSaveNext").onclick = () => saveEntry(true);
 
     document.getElementById("btnDeleteEntry").onclick = () => {
       const { kind, index } = editContext;
       if (index < 0) return;
-      state[kind].splice(index, 1);
+      const removed = state[kind].splice(index, 1)[0];
       saveState();
-      renderList(kind);
+      renderFactors();
       document.getElementById("editModal").classList.remove("open");
-      toast("削除しました");
+      toast(`${removed.name}を削除しました`, () => { state[kind].splice(index, 0, removed); saveState(); renderFactors(); });
     };
 
     // 一括貼付
     window.openPaste = function(kind) {
       pasteKind = kind;
       document.getElementById("pasteModalTitle").textContent =
-        (kind === "friends" ? "フレンド因子" : "手持ち因子") + "を一括登録";
+        (kind === "friends" ? "フレンドの因子" : "自分の因子") + "を文章から登録";
       document.getElementById("pasteInput").value = "";
       document.getElementById("pasteModal").classList.add("open");
     };
-    document.getElementById("btnPasteFriend").onclick = () => openPaste("friends");
-    document.getElementById("btnPasteMine").onclick = () => openPaste("mine");
     document.getElementById("btnClosePaste").onclick = () => document.getElementById("pasteModal").classList.remove("open");
 
     document.getElementById("btnRunPaste").onclick = () => {
@@ -993,9 +1120,10 @@
         whites: whites.slice(0, 8)
       });
       saveState();
-      renderList(pasteKind);
+      factorKind = pasteKind;
+      renderFactors();
       document.getElementById("pasteModal").classList.remove("open");
-      toast("解析して追加しました");
+      toast("読み取って追加しました。違うところは「編集」で直せます");
     };
 
     // データ管理
@@ -1032,9 +1160,10 @@
         };
         saveState();
         applyPrefsToInputs();
-        renderList("friends");
-        renderList("mine");
+        renderFactors();
+        renderOwn();
         renderCalc();
+        renderSupport();
         toast("復元しました");
       } catch {
         toast("JSONの形式が正しくありません");
@@ -1046,9 +1175,10 @@
       state = defaultState();
       saveState();
       applyPrefsToInputs();
-      renderList("friends");
-      renderList("mine");
+      renderFactors();
+      renderOwn();
       renderCalc();
+      renderSupport();
       document.getElementById("jsonBox").value = JSON.stringify(state, null, 2);
       toast("全データを消去しました");
     };
@@ -1061,7 +1191,6 @@
     }
 
     // ===== 相性表 =====
-    const byId = id => document.getElementById(id);
     const TYPES = ["スピード", "スタミナ", "パワー", "根性", "賢さ", "友人"];
     const DISTS = ["短距離", "マイル", "中距離", "長距離", "ダート"];
     const DEF_SHORT = ["スピード", "スピード", "パワー", "根性", "賢さ", "友人"];
@@ -1119,6 +1248,8 @@
       renderCalc();
       renderSupport();
       renderEvents();
+      renderOwn();
+      nameHint();
     }
     const dataMsg = () => dataStatus === "loading" ? "データを読み込んでいます…"
       : "data.jsonを読み込めませんでした。index.htmlと同じ場所に置かれているか、内容が正しいか確認してください。";
@@ -1148,10 +1279,9 @@
       }
       const no = state.sup.noUma;
       const pool = AFF.names.filter(n => n !== T && !no.includes(n));
-      const noBox = no.length ? `<div class="card-title" style="margin:18px 0 8px;">持ってないウマ娘</div>
-        <div class="empty-actions" style="justify-content:flex-start;margin:0;">${no.map(n => `<button class="btn-secondary btn-sm" data-own="${escapeHtml(n)}">${escapeHtml(n)} を戻す</button>`).join("")}<button class="btn-danger btn-sm" data-ownall>すべて戻す</button></div>` : "";
+      const noBox = `<div class="own-bar" style="margin:18px 0 0;"><span>持ってるウマ娘 ${AFF.names.filter(n => !no.includes(n)).length}/${AFF.names.length}人から選んでいます</span><button class="btn-secondary btn-sm" onclick="goOwn('u')">持ってるウマ娘を見直す</button></div>`;
       if (pool.length < 4) {
-        out.innerHTML = `<div class="muted">候補が足りません。「持ってない」にしたウマ娘を戻してください。</div>${noBox}`;
+        out.innerHTML = `<div class="muted">候補が足りません。「持ってる」タブで、持っているウマ娘にチェックを付けてください。</div>${noBox}`;
         return;
       }
       let [f, m] = state.sup.parents || [];
@@ -1200,7 +1330,7 @@
         <div class="plan-step"><span class="rank-badge">3</span><div><strong>本人の${E(T)}を育てる</strong><div class="muted">継承: ${E(a)} × ${E(b)}</div></div></div>
         ${res.length > 1 ? `<div class="card-title" style="margin:18px 0 8px;">ほかの父母</div><div class="empty-actions" style="justify-content:flex-start;margin:0;">${res.slice(1, 6).map(r => `<button class="btn-secondary btn-sm" data-f="${E(r.a)}" data-m="${E(r.b)}" data-pair>${E(r.a)} × ${E(r.b)} ${rankOf(r.s)}${r.s}点</button>`).join("")}</div>` : ""}
         ${noBox}
-        <p class="muted" style="margin:14px 0 0;">「持ってない」を押すと、そのウマ娘を外して選び直します。△は50点まで、○は51〜150点、◎は151点からです。有志が公開しているゲームデータをもとにした非公式の計算なので、最後は継承画面で確認してください。</p>`;
+        <p class="muted" style="margin:14px 0 0;">「持ってない」を押すと、そのウマ娘のチェックを「持ってる」タブで外して選び直します。△は50点まで、○は51〜150点、◎は151点からです。有志が公開しているゲームデータをもとにした非公式の計算なので、最後は継承画面で確認してください。</p>`;
       renderG1(plan, base);
     }
 
@@ -1309,12 +1439,14 @@
         if (b.dataset.no) {
           // 祖父母を外したときは、表示中の父母をそのまま残す
           if (b.closest(".plan-gp")) s.parents = [...byId("idealResults").querySelectorAll("[data-drill]")].map(d => d.dataset.drill);
+          const before = { no: [...s.noUma], parents: [...s.parents] };
           s.noUma.push(b.dataset.no);
           s.parents = s.parents.map(x => x === b.dataset.no ? "" : x);
-          toast(`${b.dataset.no}を外して選び直しました`);
+          toast(`${b.dataset.no}のチェックを外して選び直しました`, () => { s.noUma = before.no; s.parents = before.parents; saveState(); renderIdeal(); renderOwn(); });
         } else s.noUma = b.dataset.own ? s.noUma.filter(n => n !== b.dataset.own) : [];
         saveState();
         renderIdeal();
+        renderOwn();
       } else if (b.dataset.back !== undefined) {
         const p = planBack.pop();
         setPlan(p.uma, p.parents[0], p.parents[1]);
@@ -1370,7 +1502,7 @@
       const e = list.find(x => x.id === state.sup.ev) || list[0];
       const kinds = `<div class="ev-kinds">${KINDS.map(k => `<button class="${k === kind ? "btn-primary" : "btn-secondary"}" data-kind="${k}" aria-pressed="${k === kind}">${k}</button>`).join("")}</div>`;
       if (!e) { out.innerHTML = `${kinds}<div class="muted">このイベントの情報はまだありません。</div>`; return; }
-      const miss = p => state.sup.noPick.includes(pickKey(p));
+      const miss = p => state.sup.noPick.includes(pickKey(p)) || state.sup.noUma.includes(baseName(p.name));
       const picks = [...e.picks].sort((x, y) => miss(x) - miss(y));
       const reds = [...new Set([e.dist === "ダート" ? "マイル" : e.dist, e.dirt ? "ダート" : "芝"])];
       out.innerHTML = `${kinds}
@@ -1406,8 +1538,9 @@
       const e = DATA.events.find(x => x.id === byId("evPick").value), p = e?.picks[b.dataset.evgo ?? b.dataset.evmiss];
       if (!p) return;
       if (b.dataset.evmiss !== undefined) {
-        const k = pickKey(p), s = state.sup;
-        s.noPick = s.noPick.includes(k) ? s.noPick.filter(x => x !== k) : [...s.noPick, k];
+        const k = pickKey(p), s = state.sup, n = baseName(p.name);
+        if (s.noPick.includes(k) || s.noUma.includes(n)) { s.noPick = s.noPick.filter(x => x !== k); s.noUma = s.noUma.filter(x => x !== n); }
+        else s.noPick = [...s.noPick, k];
         saveState();
         renderEvents();
         return;
@@ -1469,7 +1602,8 @@
     function renderSupport() {
       const ok = dataStatus === "ok";
       ["supScenario", "supDist", "supStyle", "supRent", "btnSupReset", "btnAddScenario"].forEach(id => { byId(id).disabled = !ok; });
-      if (!ok) { byId("supDeck").innerHTML = `<div class="muted">${dataMsg()}</div>`; return; }
+      if (!ok) { byId("supDeck").innerHTML = `<div class="muted">${dataMsg()}</div>`; byId("supOwn").classList.add("hidden"); return; }
+      byId("supOwn").classList.remove("hidden");
       const scn = curScenario(), dist = state.prefs.targetDist, style = state.sup.style;
       byId("supScenario").innerHTML = allScenarios().map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("");
       byId("supScenario").value = scn.id;
@@ -1477,14 +1611,15 @@
       byId("supDist").value = dist;
       byId("supStyle").value = style;
       byId("supRent").checked = state.sup.rent;
-      byId("btnSupReset").disabled = !state.sup.missing.length;
+      const ownCards = DATA.cards.filter(c => !state.sup.missing.includes(c.id)).length;
+      byId("supOwn").innerHTML = `<span>持ってるサポカ ${ownCards}/${DATA.cards.length}枚から組んでいます</span>`;
       byId("btnDelScenario").classList.toggle("hidden", DATA.scenarios.some(s => s.id === scn.id));
 
       const d = buildDeck(scn, dist, style);
       byId("supDeck").innerHTML = d.slots.map((s, i) => {
         const [bg, fg] = GATE[i] || GATE[0], c = s.card;
         const no = `<span class="deck-no" style="background:${bg};color:${fg}">${i + 1}</span>`;
-        if (!c) return `<div class="deck-row">${no}<div><strong>${escapeHtml(s.type)}枠が空き</strong><div class="muted">手持ちの${escapeHtml(s.type)}サポカを入れてください</div></div><span></span></div>`;
+        if (!c) return `<div class="deck-row">${no}<div><strong>${escapeHtml(s.type)}枠が空き</strong><div class="muted">持ってるサポカに使える${escapeHtml(s.type)}がありません。「持ってる」タブで追加するか、レンタルを使ってください。</div></div><span></span></div>`;
         const tags = [
           `<span class="tag blue">${escapeHtml(c.type)}</span>`,
           d.required.includes(c.id) ? `<span class="tag ok">必須</span>` : "",
@@ -1507,15 +1642,87 @@
     byId("supDeck").addEventListener("click", e => {
       const id = e.target.closest("[data-miss]")?.dataset.miss;
       if (!id) return;
+      const before = [...state.sup.missing], c = DATA.cards.find(x => x.id === id);
       state.sup.missing.push(id);
       saveState();
       renderSupport();
+      renderOwn();
+      toast(`${c ? c.name : "このサポカ"}のチェックを外しました`, () => { state.sup.missing = before; saveState(); renderSupport(); renderOwn(); });
     });
     byId("supScenario").onchange = e => { state.sup.scenario = e.target.value; saveState(); renderSupport(); };
     byId("supStyle").onchange = e => { state.sup.style = e.target.value; saveState(); renderSupport(); };
     byId("supDist").onchange = e => { byId("targetDist").value = e.target.value; renderCalc(); renderSupport(); };
     byId("supRent").onchange = e => { state.sup.rent = e.target.checked; saveState(); renderSupport(); };
-    byId("btnSupReset").onclick = () => { state.sup.missing = []; saveState(); renderSupport(); };
+    byId("btnSupReset").onclick = () => goOwn("c");
+
+    // ===== 持ってるウマ娘・サポカ =====
+    // 保存の形はこれまでどおり「持ってない一覧」（noUma・missing）。画面ではチェックが付いている＝持ってる
+    const ownNames = () => [...(AFF.names.length ? AFF.names : Object.keys(DATA.relations || {}))].sort((a, b) => a.localeCompare(b, "ja"));
+    const kata = s => s.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 96));
+    const hit = (s, q) => !q || String(s || "").includes(q) || String(s || "").includes(kata(q));
+    const ownKey = () => ownKind === "u" ? "noUma" : "missing";
+    function ownVisible() {
+      const q = byId("ownQ").value.trim(), no = state.sup[ownKey()];
+      let a = ownKind === "u" ? ownNames().filter(n => hit(n, q))
+        : DATA.cards.filter(c => (ownType === "all" || c.type === ownType) && (hit(c.name, q) || hit(c.title, q))).map(c => c.id);
+      if (ownFilter !== "all") a = a.filter(x => no.includes(x) === (ownFilter === "no"));
+      return a;
+    }
+    function renderOwn() {
+      const ok = dataStatus === "ok", names = ownNames(), E = escapeHtml;
+      if (!ok) { byId("ownList").innerHTML = `<div class="muted">${dataMsg()}</div>`; return; }
+      const u = ownKind === "u", no = state.sup[ownKey()];
+      const haveU = names.filter(n => !state.sup.noUma.includes(n)).length, haveC = DATA.cards.filter(c => !state.sup.missing.includes(c.id)).length;
+      byId("okUma").textContent = `ウマ娘 ${haveU}/${names.length}`;
+      byId("okCard").textContent = `サポカ ${haveC}/${DATA.cards.length}`;
+      byId("okUma").setAttribute("aria-pressed", u);
+      byId("okCard").setAttribute("aria-pressed", !u);
+      const have = u ? haveU : haveC, tot = u ? names.length : DATA.cards.length;
+      byId("ownCount").innerHTML = `<strong>${have}</strong><span>/ ${tot}${u ? "人" : "枚"} 持ってる</span>`;
+      byId("ownMeter").style.width = (tot ? have / tot * 100 : 0) + "%";
+      byId("ownQ").placeholder = u ? "名前で検索（ひらがなでも可）" : "キャラ名・二つ名で検索";
+      byId("ownTypes").classList.toggle("hidden", u);
+      byId("ownTypes").innerHTML = ["all", ...TYPES].map(t => `<button data-t="${t}" aria-pressed="${ownType === t}">${t === "all" ? "全タイプ" : t}</button>`).join("");
+      byId("ownFilter").innerHTML = [["all", "すべて"], ["yes", "チェックあり"], ["no", "チェックなし"]].map(([v, l]) => `<button data-of="${v}" aria-pressed="${ownFilter === v}">${l}</button>`).join("");
+      const vis = ownVisible();
+      byId("ownAll").textContent = `表示中の${vis.length}件をチェック`;
+      byId("ownNone").textContent = "表示中のチェックを外す";
+      byId("ownAll").disabled = !vis.some(x => no.includes(x));
+      byId("ownNone").disabled = !vis.some(x => !no.includes(x));
+      byId("ownList").className = "ck" + (u ? "" : " cards");
+      byId("ownList").innerHTML = vis.length ? vis.map(x => {
+        const on = !no.includes(x);
+        if (u) return `<button data-ow="${E(x)}" aria-pressed="${on}">${E(x)}</button>`;
+        const c = DATA.cards.find(y => y.id === x);
+        return `<button data-ow="${E(x)}" aria-pressed="${on}"><span class="nm">${E(c.name)}${c.title ? `<small>${E(c.title)}</small>` : ""}</span><span class="tag blue">${E(c.type)}</span></button>`;
+      }).join("") : `<div class="muted">見つかりません。</div>`;
+    }
+    function ownChanged() { saveState(); renderOwn(); renderIdeal(); renderSupport(); renderEvents(); }
+    byId("ownList").addEventListener("click", e => {
+      const x = e.target.closest("[data-ow]")?.dataset.ow;
+      if (!x) return;
+      const k = ownKey(), s = state.sup;
+      s[k] = s[k].includes(x) ? s[k].filter(y => y !== x) : [...s[k], x];
+      if (k === "noUma") s.parents = (s.parents || ["", ""]).map(p => s.noUma.includes(p) ? "" : p);
+      ownChanged();
+    });
+    byId("ownAll").onclick = () => {
+      const k = ownKey(), vis = ownVisible(), before = [...state.sup[k]], n = vis.filter(x => before.includes(x)).length;
+      state.sup[k] = before.filter(x => !vis.includes(x));
+      ownChanged();
+      toast(`${n}件にチェックを付けました`, () => { state.sup[k] = before; ownChanged(); });
+    };
+    byId("ownNone").onclick = () => {
+      const k = ownKey(), vis = ownVisible(), before = [...state.sup[k]], add = vis.filter(x => !before.includes(x));
+      state.sup[k] = [...before, ...add];
+      if (k === "noUma") state.sup.parents = (state.sup.parents || ["", ""]).map(p => state.sup.noUma.includes(p) ? "" : p);
+      ownChanged();
+      toast(`${add.length}件のチェックを外しました`, () => { state.sup[k] = before; ownChanged(); });
+    };
+    document.querySelectorAll("[data-ok]").forEach(b => b.onclick = () => { if (ownKind !== b.dataset.ok) { ownKind = b.dataset.ok; byId("ownQ").value = ""; } renderOwn(); });
+    byId("ownQ").addEventListener("input", renderOwn);
+    byId("ownTypes").addEventListener("click", e => { const t = e.target.closest("[data-t]")?.dataset.t; if (t) { ownType = t; renderOwn(); } });
+    byId("ownFilter").addEventListener("click", e => { const f = e.target.closest("[data-of]")?.dataset.of; if (f) { ownFilter = f; renderOwn(); } });
 
     // ===== シナリオ追加 =====
     const typeOptions = sel => TYPES.map(t => `<option${t === sel ? " selected" : ""}>${t}</option>`).join("");
@@ -1564,6 +1771,7 @@
     // 初期描画
     applyPrefsToInputs();
     renderCalc();
+    renderFactors();
     loadData();
   </script>
 </body>
