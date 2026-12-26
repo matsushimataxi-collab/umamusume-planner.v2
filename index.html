@@ -1178,13 +1178,23 @@
           added[k]++;
         });
       });
-      if (!added.mine && !added.friends) return toast("追加できる因子がありませんでした（登録済みのものは飛ばします）");
+      // サポカの持ってる/持ってない（data.json のカードidで指定）
+      const ids = k => Array.isArray(src[k]) ? src[k].map(String).filter(id => DATA.cards.some(c => c.id === id)) : [];
+      const own = ids("cardsOwned"), notOwn = ids("cardsNotOwned");
+      if (own.length || notOwn.length) {
+        state.sup.missing = [...new Set([...state.sup.missing.filter(id => !own.includes(id)), ...notOwn.filter(id => !own.includes(id))])];
+      }
+      if (!added.mine && !added.friends && !own.length && !notOwn.length) return toast("追加できるデータがありませんでした（登録済みの因子は飛ばします）");
       saveState();
       renderFactors();
       renderOwn();
       renderCalc();
+      renderSupport();
       document.getElementById("jsonBox").value = JSON.stringify(state, null, 2);
-      toast(`追加しました（自分の因子 ${added.mine}人・フレンドの因子 ${added.friends}人）`);
+      const msg = [];
+      if (added.mine || added.friends) msg.push(`自分の因子 ${added.mine}人・フレンドの因子 ${added.friends}人`);
+      if (own.length || notOwn.length) msg.push(`サポカ 持ってる${own.length}枚・持ってない${notOwn.length}枚`);
+      toast(`取り込みました（${msg.join("、")}）`);
     };
 
     document.getElementById("btnImportJson").onclick = () => {
