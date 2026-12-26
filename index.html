@@ -1625,6 +1625,10 @@
     const allScenarios = () => [...DATA.scenarios, ...state.sup.custom.filter(c => !DATA.scenarios.some(d => d.id === c.id))];
     const curScenario = () => allScenarios().find(s => s.id === state.sup.scenario) || DATA.scenarios[0];
 
+    function tierOf(scn, id) {
+      const t = (scn && scn.tiers) || {};
+      return ["S", "A", "B"].find(k => (t[k] || []).includes(id)) || "";
+    }
     function buildDeck(scn, dist, style) {
       const cards = [...DATA.cards, ...(scn.cards || [])];
       const find = id => cards.find(c => c.id === id);
@@ -1641,6 +1645,10 @@
       const used = new Set();
       let rented = false;
       const blocked = c => T && baseName(c.name) === T;
+      // 優先順：凸数 > 攻略サイトの強さ（S/A）> シナリオのリンクカード > 脚質・距離が合う（指定・スキルの向き）> 攻略サイトの編成表 > 元からの一覧
+      const cardScore = c => (lbOf(c.id) || 0) * 100 + ({ S: 60, A: 35 }[tierOf(scn, c.id)] || 0) + ((scn.prefer || []).includes(c.id) ? 30 : 0)
+        + (c.style === style || (c.aptStyle || []).includes(style) ? 10 : 0)
+        + (c.dist === dist || (c.aptDist || []).includes(dist) ? 10 : 0) + (c.opt ? 0 : 2);
       const isMust = s => !!s.want && required.includes(s.want.id);
       [...slots.filter(isMust), ...slots.filter(s => !isMust(s))].forEach(s => {
         if (!s.want || used.has(s.want.name)) return;
@@ -1651,8 +1659,8 @@
           s.card = s.want; used.add(s.want.name); return;
         }
         if (blocked(s.want)) return;
-        // 凸数がわかっていて完凸でないときは、凸の多いカードと比べるため後で選ぶ
-        if (!cardMissing(s.want.id) && lbOf(s.want.id) !== null && lbOf(s.want.id) < 4) return;
+        // 凸数がわかっているときは、ほかのカードと比べて後で選ぶ（凸の多さ→脚質・距離の合い方の順）
+        if (!cardMissing(s.want.id) && lbOf(s.want.id) !== null) return;
         if (cardMissing(s.want.id)) {
           if (!state.sup.rent || rented) return;
           rented = s.rent = true;
@@ -1662,10 +1670,7 @@
       });
       slots.forEach(s => {
         if (s.card) return;
-        // 凸数 > 編成表のカード > 脚質・距離の指定 > スキルから見た距離・脚質の向き > 元からの一覧 の順で優先
-        const fit = c => (lbOf(c.id) || 0) * 100 + (s.want && c.id === s.want.id ? 50 : 0)
-          + (c.style ? 10 : 0) + (c.dist ? 10 : 0) + ((c.aptDist || []).includes(dist) ? 5 : 0)
-          + ((c.aptStyle || []).includes(style) ? 3 : 0) + (c.opt ? 0 : 2) + ((scn.prefer || []).includes(c.id) ? 8 : 0);
+        const fit = c => cardScore(c) + (s.want && c.id === s.want.id ? 15 : 0);
         const typeOk = c => s.type === "自由" ? c.type !== "友人" && c.type !== "グループ" : c.type === s.type;
         s.card = cards.filter(c => typeOk(c) && !used.has(c.name) && !blocked(c)
           && !cardMissing(c.id)
@@ -1675,8 +1680,7 @@
         if (s.card) used.add(s.card.name);
       });
       // それでも空いた枠は、このシナリオのタイプ構成にあるほかのタイプから凸の多いカードで埋める（6枠を空けない）
-      const sameScore = c => (lbOf(c.id) || 0) * 100 + (c.style ? 10 : 0) + (c.dist ? 10 : 0) + ((c.aptDist || []).includes(dist) ? 5 : 0)
-        + ((c.aptStyle || []).includes(style) ? 3 : 0) + (c.opt ? 0 : 2) + ((scn.prefer || []).includes(c.id) ? 8 : 0);
+      const sameScore = cardScore;
       const okTypes = [...new Set(types.filter(t => t !== "友人" && t !== "グループ" && t !== "自由"))];
       slots.forEach(s => {
         if (s.card) return;
@@ -1716,6 +1720,7 @@
         const tags = [
           `<span class="tag blue">${escapeHtml(c.type)}</span>`,
           d.required.includes(c.id) ? `<span class="tag ok">必須</span>` : "",
+          tierOf(scn, c.id) ? `<span class="tag ok">強さ${tierOf(scn, c.id)}</span>` : "",
           s.rent ? `<span class="tag red">レンタル</span>` : "",
           !s.rent && lbOf(c.id) !== null ? `<span class="tag">${lbOf(c.id)}凸</span>` : "",
           s.want && s.want.id !== c.id ? `<span class="tag">${escapeHtml(s.want.name)}の代わり</span>` : "",
@@ -1732,7 +1737,8 @@
         d.required.length && `必須：${d.required.map(id => (DATA.cards.find(c => c.id === id) || (scn.cards || []).find(c => c.id === id) || { name: id }).name).map(escapeHtml).join("・")}（どの編成にも必ず入れます）`,
         d.lacking.length && `<strong>${d.lacking.map(c => escapeHtml(c.name)).join("・")}を持っていないので、フレンドから借りる前提（レンタル）にしています。</strong>${scn.requiredNote ? escapeHtml(scn.requiredNote) : ""}`,
         d.slots.some(s => s.sub) && "タイプ構成どおりのカードが足りない枠は、同じシナリオで使うほかのタイプから凸の多いカードを入れています。",
-        d.listed ? "攻略サイトに載っている編成です。完凸前提の評価です。" : "この条件の掲載編成がないため、6枠のタイプ構成から自動で組んでいます。",
+        "選ぶ順番：凸の多いカード → 攻略サイトで強いと言われるカード（強さS・A）→ 脚質・距離に合うカード。" + (d.listed ? "攻略サイトの編成表も参考にしています。" : "この条件の掲載編成はないので、6枠のタイプ構成から組んでいます。"),
+        scn.tierNote && `強さS・A：${escapeHtml(scn.tierNote)}`,
         T && `育成ウマ娘（${escapeHtml(T)}）と同じキャラのサポカは外しています。`,
         budget && `<strong>無課金・微課金向け</strong><br>${escapeHtml(budget)}`,
         DATA.updated && `データ更新日: ${escapeHtml(DATA.updated)}`
