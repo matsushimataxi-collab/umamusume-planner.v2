@@ -683,18 +683,33 @@
       sup: defaultSup()
     });
 
-    const defaultSup = () => ({ scenario: "", latest: "", style: "先行", missing: [], rent: false, custom: [], parents: ["", ""], noUma: [], g1: 0, wins: {}, g1surf: "芝", evKind: "チャンミ", ev: "", noPick: [] });
+    const defaultSup = () => ({ scenario: "", latest: "", style: "先行", missing: [], have: [], lb: {}, rent: false, custom: [], parents: ["", ""], noUma: [], g1: 0, wins: {}, g1surf: "芝", evKind: "チャンミ", ev: "", noPick: [] });
     const normSup = s => {
       const v = { ...defaultSup(), ...(s || {}) };
       if (!Array.isArray(v.missing)) v.missing = [];
       if (!Array.isArray(v.custom)) v.custom = [];
       if (!Array.isArray(v.noUma)) v.noUma = [];
       if (!Array.isArray(v.noPick)) v.noPick = [];
+      if (!Array.isArray(v.have)) v.have = [];
+      if (!v.lb || typeof v.lb !== "object" || Array.isArray(v.lb)) v.lb = {};
       v.wins = Object.fromEntries(Object.entries(v.wins && typeof v.wins === "object" ? v.wins : {}).filter(([, x]) => Array.isArray(x)));
       if (!Array.isArray(v.parents)) v.parents = ["", ""];
       v.custom = v.custom.filter(c => c && c.id && c.name && c.templates);
       return v;
     };
+
+    // サポカの持ってる判定。opt のカード（あとから足したカード）は have に入っているときだけ持ってる、それ以外は missing にないとき持ってる
+    function cardMissing(id) {
+      const c = DATA.cards.find(x => x.id === id);
+      return c && c.opt ? !state.sup.have.includes(id) : state.sup.missing.includes(id);
+    }
+    function setCardOwned(id, on) {
+      const s = state.sup, c = DATA.cards.find(x => x.id === id);
+      if (c && c.opt) s.have = on ? [...new Set([...s.have, id])] : s.have.filter(x => x !== id);
+      else s.missing = on ? s.missing.filter(x => x !== id) : [...new Set([...s.missing, id])];
+    }
+    const cardNoList = () => DATA.cards.filter(c => cardMissing(c.id)).map(c => c.id);
+    const lbOf = id => { const n = Number(state.sup.lb[id]); return Number.isFinite(n) ? n : null; };
 
     // data.json の内容（相性表・サポカ・シナリオ）
     let DATA = { updated: "", scenarios: [], cards: [], relations: {} };
@@ -1181,9 +1196,10 @@
       // サポカの持ってる/持ってない（data.json のカードidで指定）
       const ids = k => Array.isArray(src[k]) ? src[k].map(String).filter(id => DATA.cards.some(c => c.id === id)) : [];
       const own = ids("cardsOwned"), notOwn = ids("cardsNotOwned");
-      if (own.length || notOwn.length) {
-        state.sup.missing = [...new Set([...state.sup.missing.filter(id => !own.includes(id)), ...notOwn.filter(id => !own.includes(id))])];
-      }
+      notOwn.filter(id => !own.includes(id)).forEach(id => setCardOwned(id, false));
+      own.forEach(id => setCardOwned(id, true));
+      const lim = src.cardLimit && typeof src.cardLimit === "object" ? Object.entries(src.cardLimit).filter(([id, n]) => DATA.cards.some(c => c.id === id) && Number.isInteger(n) && n >= 0 && n <= 4) : [];
+      if (lim.length) state.sup.lb = { ...state.sup.lb, ...Object.fromEntries(lim) };
       if (!added.mine && !added.friends && !own.length && !notOwn.length) return toast("追加できるデータがありませんでした（登録済みの因子は飛ばします）");
       saveState();
       renderFactors();
@@ -1627,7 +1643,9 @@
       const blocked = c => T && baseName(c.name) === T;
       slots.forEach(s => {
         if (!s.want || blocked(s.want) || used.has(s.want.name)) return;
-        if (state.sup.missing.includes(s.want.id)) {
+        // 凸数がわかっていて完凸でないときは、凸の多いカードと比べるため後で選ぶ
+        if (!cardMissing(s.want.id) && lbOf(s.want.id) !== null && lbOf(s.want.id) < 4) return;
+        if (cardMissing(s.want.id)) {
           if (!state.sup.rent || rented) return;
           rented = s.rent = true;
         }
@@ -1636,9 +1654,12 @@
       });
       slots.forEach(s => {
         if (s.card) return;
-        const fit = c => (c.style ? 1 : 0) + (c.dist ? 1 : 0);
+        // 凸数 > 編成表のカード > 脚質・距離の指定 > スキルから見た距離・脚質の向き > 元からの一覧 の順で優先
+        const fit = c => (lbOf(c.id) || 0) * 100 + (s.want && c.id === s.want.id ? 50 : 0)
+          + (c.style ? 10 : 0) + (c.dist ? 10 : 0) + ((c.aptDist || []).includes(dist) ? 5 : 0)
+          + ((c.aptStyle || []).includes(style) ? 3 : 0) + (c.opt ? 0 : 2);
         s.card = cards.filter(c => c.type === s.type && !used.has(c.name) && !blocked(c)
-          && !state.sup.missing.includes(c.id)
+          && !cardMissing(c.id)
           && (c.type !== "友人" || required.includes(c.id))
           && (!c.style || c.style === style) && (!c.dist || c.dist === dist))
           .sort((a, b) => fit(b) - fit(a))[0];
@@ -1660,7 +1681,7 @@
       byId("supDist").value = dist;
       byId("supStyle").value = style;
       byId("supRent").checked = state.sup.rent;
-      const ownCards = DATA.cards.filter(c => !state.sup.missing.includes(c.id)).length;
+      const ownCards = DATA.cards.filter(c => !cardMissing(c.id)).length;
       byId("supOwn").innerHTML = `<span>持ってるサポカ ${ownCards}/${DATA.cards.length}枚から組んでいます</span>`;
       byId("btnDelScenario").classList.toggle("hidden", DATA.scenarios.some(s => s.id === scn.id));
 
@@ -1673,6 +1694,7 @@
           `<span class="tag blue">${escapeHtml(c.type)}</span>`,
           d.required.includes(c.id) ? `<span class="tag ok">必須</span>` : "",
           s.rent ? `<span class="tag red">レンタル</span>` : "",
+          !s.rent && lbOf(c.id) !== null ? `<span class="tag">${lbOf(c.id)}凸</span>` : "",
           s.want && s.want.id !== c.id ? `<span class="tag">${escapeHtml(s.want.name)}の代わり</span>` : ""
         ].join("");
         return `<div class="deck-row">${no}<div><strong>${escapeHtml(c.name)}</strong>${c.title ? `<div class="muted">${escapeHtml(c.title)}</div>` : ""}<div class="tag-row">${tags}</div></div>${s.rent ? "<span></span>" : `<button class="btn-secondary btn-sm" data-miss="${escapeHtml(c.id)}">持ってない</button>`}</div>`;
@@ -1691,12 +1713,12 @@
     byId("supDeck").addEventListener("click", e => {
       const id = e.target.closest("[data-miss]")?.dataset.miss;
       if (!id) return;
-      const before = [...state.sup.missing], c = DATA.cards.find(x => x.id === id);
-      state.sup.missing.push(id);
+      const before = { missing: [...state.sup.missing], have: [...state.sup.have] }, c = DATA.cards.find(x => x.id === id);
+      setCardOwned(id, false);
       saveState();
       renderSupport();
       renderOwn();
-      toast(`${c ? c.name : "このサポカ"}のチェックを外しました`, () => { state.sup.missing = before; saveState(); renderSupport(); renderOwn(); });
+      toast(`${c ? c.name : "このサポカ"}のチェックを外しました`, () => { Object.assign(state.sup, before); saveState(); renderSupport(); renderOwn(); });
     });
     byId("supScenario").onchange = e => { state.sup.scenario = e.target.value; saveState(); renderSupport(); };
     byId("supStyle").onchange = e => { state.sup.style = e.target.value; saveState(); renderSupport(); };
@@ -1710,8 +1732,9 @@
     const kata = s => s.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 96));
     const hit = (s, q) => !q || String(s || "").includes(q) || String(s || "").includes(kata(q));
     const ownKey = () => ownKind === "u" ? "noUma" : "missing";
+    const noList = () => ownKind === "u" ? state.sup.noUma : cardNoList();
     function ownVisible() {
-      const q = byId("ownQ").value.trim(), no = state.sup[ownKey()];
+      const q = byId("ownQ").value.trim(), no = noList();
       let a = ownKind === "u" ? ownNames().filter(n => hit(n, q))
         : DATA.cards.filter(c => (ownType === "all" || c.type === ownType) && (hit(c.name, q) || hit(c.title, q))).map(c => c.id);
       if (ownFilter !== "all") a = a.filter(x => no.includes(x) === (ownFilter === "no"));
@@ -1720,8 +1743,8 @@
     function renderOwn() {
       const ok = dataStatus === "ok", names = ownNames(), E = escapeHtml;
       if (!ok) { byId("ownList").innerHTML = `<div class="muted">${dataMsg()}</div>`; return; }
-      const u = ownKind === "u", no = state.sup[ownKey()];
-      const haveU = names.filter(n => !state.sup.noUma.includes(n)).length, haveC = DATA.cards.filter(c => !state.sup.missing.includes(c.id)).length;
+      const u = ownKind === "u", no = noList();
+      const haveU = names.filter(n => !state.sup.noUma.includes(n)).length, haveC = DATA.cards.filter(c => !cardMissing(c.id)).length;
       byId("okUma").textContent = `ウマ娘 ${haveU}/${names.length}`;
       byId("okCard").textContent = `サポカ ${haveC}/${DATA.cards.length}`;
       byId("okUma").setAttribute("aria-pressed", u);
@@ -1743,7 +1766,8 @@
         const on = !no.includes(x);
         if (u) return `<button data-ow="${E(x)}" aria-pressed="${on}">${E(x)}</button>`;
         const c = DATA.cards.find(y => y.id === x);
-        return `<button data-ow="${E(x)}" aria-pressed="${on}"><span class="nm">${E(c.name)}${c.title ? `<small>${E(c.title)}</small>` : ""}</span><span class="tag blue">${E(c.type)}</span></button>`;
+        const lb = lbOf(x);
+        return `<button data-ow="${E(x)}" aria-pressed="${on}"><span class="nm">${E(c.name)}${c.title ? `<small>${E(c.title)}</small>` : ""}</span><span class="tag blue">${E(c.type)}${on && lb !== null ? ` ${lb}凸` : ""}</span></button>`;
       }).join("") : `<div class="muted">見つかりません。</div>`;
     }
     function ownChanged() { saveState(); renderOwn(); renderIdeal(); renderSupport(); renderEvents(); }
@@ -1751,17 +1775,27 @@
       const x = e.target.closest("[data-ow]")?.dataset.ow;
       if (!x) return;
       const k = ownKey(), s = state.sup;
+      if (k === "missing") { setCardOwned(x, cardMissing(x)); ownChanged(); return; }
       s[k] = s[k].includes(x) ? s[k].filter(y => y !== x) : [...s[k], x];
       if (k === "noUma") s.parents = (s.parents || ["", ""]).map(p => s.noUma.includes(p) ? "" : p);
       ownChanged();
     });
     byId("ownAll").onclick = () => {
+      if (ownKey() === "missing") return bulkCards(true);
       const k = ownKey(), vis = ownVisible(), before = [...state.sup[k]], n = vis.filter(x => before.includes(x)).length;
       state.sup[k] = before.filter(x => !vis.includes(x));
       ownChanged();
       toast(`${n}件にチェックを付けました`, () => { state.sup[k] = before; ownChanged(); });
     };
+    function bulkCards(on) {
+      const vis = ownVisible(), before = { missing: [...state.sup.missing], have: [...state.sup.have] };
+      const ch = vis.filter(x => cardMissing(x) === on);
+      ch.forEach(x => setCardOwned(x, on));
+      ownChanged();
+      toast(on ? `${ch.length}件にチェックを付けました` : `${ch.length}件のチェックを外しました`, () => { Object.assign(state.sup, before); ownChanged(); });
+    }
     byId("ownNone").onclick = () => {
+      if (ownKey() === "missing") return bulkCards(false);
       const k = ownKey(), vis = ownVisible(), before = [...state.sup[k]], add = vis.filter(x => !before.includes(x));
       state.sup[k] = [...before, ...add];
       if (k === "noUma") state.sup.parents = (state.sup.parents || ["", ""]).map(p => state.sup.noUma.includes(p) ? "" : p);
