@@ -626,9 +626,11 @@
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn-secondary btn-sm" id="btnCopyJson">JSONをコピー</button>
         <button class="btn-secondary btn-sm" id="btnDownloadJson">ファイル保存</button>
-        <button class="btn-primary btn-sm" id="btnImportJson">JSONから復元</button>
+        <button class="btn-primary btn-sm" id="btnAddJson">追加で取り込む</button>
+        <button class="btn-secondary btn-sm" id="btnImportJson">JSONから復元</button>
       </div>
-      <textarea id="jsonBox" placeholder="ここにJSONが表示されます。復元時は貼り付けて「JSONから復元」を押してください。"></textarea>
+      <p class="muted" style="margin:0;">「追加で取り込む」は今の登録を残したまま足します。「JSONから復元」は今の登録をすべて置き換えます。</p>
+      <textarea id="jsonBox" placeholder="ここにJSONが表示されます。貼り付けて「追加で取り込む」か「JSONから復元」を押してください。"></textarea>
       <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <span class="muted">全データを空に戻す</span>
         <button class="btn-danger btn-sm" id="btnWipeAll">全データ消去</button>
@@ -1149,7 +1151,44 @@
       toast("JSONファイルを保存しました");
     };
 
+    // 今の登録を残したまま、mine / friends を足す（配列だけなら自分の因子として足す）
+    document.getElementById("btnAddJson").onclick = () => {
+      let parsed;
+      try { parsed = JSON.parse(document.getElementById("jsonBox").value); }
+      catch { return toast("JSONの形式が正しくありません"); }
+      const src = Array.isArray(parsed) ? { mine: parsed } : (parsed || {});
+      const added = { mine: 0, friends: 0 };
+      ["mine", "friends"].forEach(k => {
+        if (!Array.isArray(src[k])) return;
+        const seen = new Set(state[k].map(x => JSON.stringify(x)));
+        src[k].filter(x => x && typeof x === "object" && String(x.name || "").trim()).forEach(x => {
+          const e = {
+            name: String(x.name).trim(),
+            trainerId: String(x.trainerId || ""),
+            blueStat: x.blueStat || "スピード",
+            blueStar: Math.min(3, Math.max(1, Number(x.blueStar) || 3)),
+            red: String(x.red || ""),
+            grand: String(x.grand || ""),
+            whites: Array.isArray(x.whites) ? x.whites.map(String) : parseWhites(x.whites)
+          };
+          const key = JSON.stringify(e);
+          if (seen.has(key)) return;
+          seen.add(key);
+          state[k].push(e);
+          added[k]++;
+        });
+      });
+      if (!added.mine && !added.friends) return toast("追加できる因子がありませんでした（登録済みのものは飛ばします）");
+      saveState();
+      renderFactors();
+      renderOwn();
+      renderCalc();
+      document.getElementById("jsonBox").value = JSON.stringify(state, null, 2);
+      toast(`追加しました（自分の因子 ${added.mine}人・フレンドの因子 ${added.friends}人）`);
+    };
+
     document.getElementById("btnImportJson").onclick = () => {
+      if (!confirm("今の登録をすべて、貼り付けたJSONの内容に置き換えます。よろしいですか？")) return;
       try {
         const parsed = JSON.parse(document.getElementById("jsonBox").value);
         state = {
