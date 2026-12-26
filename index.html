@@ -1641,8 +1641,16 @@
       const used = new Set();
       let rented = false;
       const blocked = c => T && baseName(c.name) === T;
-      slots.forEach(s => {
-        if (!s.want || blocked(s.want) || used.has(s.want.name)) return;
+      const isMust = s => !!s.want && required.includes(s.want.id);
+      [...slots.filter(isMust), ...slots.filter(s => !isMust(s))].forEach(s => {
+        if (!s.want || used.has(s.want.name)) return;
+        const must = required.includes(s.want.id);
+        if (must) {
+          // 必須カードは必ず入れる。持っていなければレンタルにする（レンタルの切り替えに関係なく）
+          if (cardMissing(s.want.id)) { if (rented) return; rented = s.rent = true; }
+          s.card = s.want; used.add(s.want.name); return;
+        }
+        if (blocked(s.want)) return;
         // 凸数がわかっていて完凸でないときは、凸の多いカードと比べるため後で選ぶ
         if (!cardMissing(s.want.id) && lbOf(s.want.id) !== null && lbOf(s.want.id) < 4) return;
         if (cardMissing(s.want.id)) {
@@ -1658,9 +1666,10 @@
         const fit = c => (lbOf(c.id) || 0) * 100 + (s.want && c.id === s.want.id ? 50 : 0)
           + (c.style ? 10 : 0) + (c.dist ? 10 : 0) + ((c.aptDist || []).includes(dist) ? 5 : 0)
           + ((c.aptStyle || []).includes(style) ? 3 : 0) + (c.opt ? 0 : 2) + ((scn.prefer || []).includes(c.id) ? 8 : 0);
-        s.card = cards.filter(c => c.type === s.type && !used.has(c.name) && !blocked(c)
+        const typeOk = c => s.type === "自由" ? c.type !== "友人" && c.type !== "グループ" : c.type === s.type;
+        s.card = cards.filter(c => typeOk(c) && !used.has(c.name) && !blocked(c)
           && !cardMissing(c.id)
-          && (c.type !== "友人" || required.includes(c.id))
+          && (c.type !== "友人" || required.includes(c.id) || (scn.friends || []).includes(c.id))
           && (!c.style || c.style === style) && (!c.dist || c.dist === dist))
           .sort((a, b) => fit(b) - fit(a))[0];
         if (s.card) used.add(s.card.name);
@@ -1668,7 +1677,7 @@
       // それでも空いた枠は、このシナリオのタイプ構成にあるほかのタイプから凸の多いカードで埋める（6枠を空けない）
       const sameScore = c => (lbOf(c.id) || 0) * 100 + (c.style ? 10 : 0) + (c.dist ? 10 : 0) + ((c.aptDist || []).includes(dist) ? 5 : 0)
         + ((c.aptStyle || []).includes(style) ? 3 : 0) + (c.opt ? 0 : 2) + ((scn.prefer || []).includes(c.id) ? 8 : 0);
-      const okTypes = [...new Set(types.filter(t => t !== "友人" && t !== "グループ"))];
+      const okTypes = [...new Set(types.filter(t => t !== "友人" && t !== "グループ" && t !== "自由"))];
       slots.forEach(s => {
         if (s.card) return;
         const pool = cards.filter(c => !used.has(c.name) && !blocked(c) && !cardMissing(c.id)
@@ -1678,7 +1687,7 @@
           || pool.sort((a, b) => sameScore(b) - sameScore(a))[0];
         if (pick) { s.card = pick; s.sub = true; used.add(pick.name); }
       });
-      const lacking = required.map(find).filter(c => c && !slots.some(s => s.card && s.card.id === c.id));
+      const lacking = required.map(find).filter(c => c && !slots.some(s => s.card && s.card.id === c.id && !s.rent));
       return { slots, listed: !!listed, required, lacking };
     }
 
@@ -1720,7 +1729,8 @@
       byId("supNote").innerHTML = [
         `<strong>シナリオ：${escapeHtml(scn.name)}</strong>${isNew ? "（いま一番新しいシナリオ）" : ""}${scn.released ? `　${escapeHtml(scn.released)}から` : ""}`,
         scn.note && escapeHtml(scn.note),
-        d.lacking.length && `<strong>${d.lacking.map(c => escapeHtml(c.name)).join("・")}を持っていないので、その枠はほかのカードで埋めています。</strong>${scn.requiredNote ? escapeHtml(scn.requiredNote) : ""}「レンタル」をオンにすると、フレンドから借りる前提で組みます。`,
+        d.required.length && `必須：${d.required.map(id => (DATA.cards.find(c => c.id === id) || (scn.cards || []).find(c => c.id === id) || { name: id }).name).map(escapeHtml).join("・")}（どの編成にも必ず入れます）`,
+        d.lacking.length && `<strong>${d.lacking.map(c => escapeHtml(c.name)).join("・")}を持っていないので、フレンドから借りる前提（レンタル）にしています。</strong>${scn.requiredNote ? escapeHtml(scn.requiredNote) : ""}`,
         d.slots.some(s => s.sub) && "タイプ構成どおりのカードが足りない枠は、同じシナリオで使うほかのタイプから凸の多いカードを入れています。",
         d.listed ? "攻略サイトに載っている編成です。完凸前提の評価です。" : "この条件の掲載編成がないため、6枠のタイプ構成から自動で組んでいます。",
         T && `育成ウマ娘（${escapeHtml(T)}）と同じキャラのサポカは外しています。`,
