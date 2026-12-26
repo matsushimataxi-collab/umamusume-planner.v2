@@ -1548,6 +1548,34 @@
       }));
       return planCache[key] = best;
     }
+    // 登録した殿堂入り（自分）とフレンドから、イベントに合う親2人を選ぶ（フレンドは1人まで）
+    // 点数：赤因子がイベントの距離・バ場に合う（★×10）、脚質に合う（★×6）、青がスピード（★×12）、相性（3代の合計÷3）
+    const redOf = r => { const m = String(r || "").match(/(短距離|マイル|中距離|長距離|ダート|芝|逃げ|先行|差し|追込)\s*[★*]?\s*([1-3])?/); return m ? { k: m[1], n: Number(m[2] || 1) } : null; };
+    function regPlan(T, reds, styles) {
+      const all = [...state.mine.map(x => ({ x, fr: false })), ...state.friends.map(x => ({ x, fr: true }))];
+      const one = ({ x }) => {
+        const r = redOf(x.red), star = Number(x.blueStar || 1), why = [];
+        let s = x.blueStat === "スピード" ? star * 12 : star * 3;
+        if (r && reds.includes(r.k)) { s += r.n * 10; why.push(`赤${r.k}★${r.n}`); }
+        else if (r && styles.includes(r.k)) { s += r.n * 6; why.push(`赤${r.k}★${r.n}`); }
+        return { s, why, fit: why.length > 0 };
+      };
+      let best = null;
+      all.forEach((a, i) => all.slice(i + 1).forEach(b => {
+        if (a.fr && b.fr) return;
+        const A = baseName(a.x.name), B = baseName(b.x.name);
+        if (!A || !B || A === T || B === T || A === B) return;
+        const oa = one(a), ob = one(b);
+        let pt = null;
+        if (AFF.of[T] && AFF.of[A] && AFF.of[B]) {
+          pt = aff(T, A) + aff(T, B) + aff(A, B);
+          [[a.x, A], [b.x, B]].forEach(([p, P]) => parseWhites(p.grand).slice(0, 2).map(baseName).forEach(g => { pt += aff(T, P, g); }));
+        }
+        const s = oa.s + ob.s + (pt === null ? 0 : Math.round(pt / 3));
+        if (!best || s > best.s) best = { s, pt, fit: oa.fit || ob.fit, p: [{ ...a, why: oa.why }, { ...b, why: ob.why }] };
+      }));
+      return best;
+    }
     // 日本時間の日付で開催状況を出す
     const jstDay = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
     const dayGap = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
@@ -1579,16 +1607,22 @@
         <div class="card-title" style="margin:16px 0 8px;">合うウマ娘と配合</div>
         <div style="display:flex;flex-direction:column;gap:10px;">${picks.map(p => {
           const off = miss(p), b = off ? null : bestPlan(p.name), i = e.picks.indexOf(p);
+          const r = off ? null : regPlan(baseName(p.name), reds, p.style || []);
+          const who = q => `${q.fr ? "フレンド" : "自分"}の <strong>${E(q.x.name)}</strong>（青${E(q.x.blueStat || "")}★${q.x.blueStar || 3}${q.x.red ? `・赤${E(q.x.red)}` : ""}${q.x.grand ? `・祖父母 ${E(q.x.grand)}` : ""}）`;
+          const regHtml = r && r.fit ? `<div class="muted">登録した因子から<br>親1 ${who(r.p[0])}<br>親2 ${who(r.p[1])}</div>
+            <div class="tag-row">${r.p.flatMap(q => q.why).map(w => `<span class="tag red">${E(w)}</span>`).join("")}${r.pt !== null ? `<span class="tag ok">相性 ${rankOf(r.pt)} ${r.pt}点</span>` : ""}${r.p.find(q => q.fr && q.x.trainerId) ? `<button class="btn-secondary btn-sm" onclick="copyText('${E(r.p.find(q => q.fr).x.trainerId)}', 'IDをコピーしました')">フレンドのIDコピー</button>` : ""}</div>`
+            : (state.mine.length || state.friends.length) && !off ? `<div class="muted">登録した因子に、このレースに合う赤因子（${reds.map(E).join("・")}${(p.style || []).length ? "・" + (p.style || []).map(E).join("・") : ""}）がありません。</div>` : "";
           return `<div class="list-item"${off ? ' style="opacity:.6"' : ""}>
             <div class="list-top"><div><strong style="font-size:17px;">${E(p.name)}</strong>${p.outfit ? ` <span class="muted">${E(p.outfit)}</span>` : ""}
               <div class="tag-row" style="margin-top:4px;">${(p.style || []).map(s => `<span class="tag blue">${E(s)}</span>`).join("")}${p.star ? `<span class="tag">おすすめ度 ${"★".repeat(p.star)}${"☆".repeat(5 - p.star)}</span>` : ""}</div></div>
               <button class="btn-secondary btn-sm" data-evmiss="${i}" style="flex:none;">${off ? "戻す" : "持ってない"}</button></div>
-            ${b ? `<div class="muted">父 <strong>${E(b.a)}</strong>（${b.ag.map(E).join(" × ")}）<br>母 <strong>${E(b.b)}</strong>（${b.bg.map(E).join(" × ")}）</div>
+            ${regHtml}
+            ${b ? `<div class="muted">${r && r.fit ? "新しく親を育てるなら（相性だけで選んだ場合）<br>" : ""}父 <strong>${E(b.a)}</strong>（${b.ag.map(E).join(" × ")}）<br>母 <strong>${E(b.b)}</strong>（${b.bg.map(E).join(" × ")}）</div>
             <div class="tag-row"><span class="tag ok">相性 ${rankOf(b.s)} ${b.s}点</span></div>` : ""}
             ${off ? "" : `<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn-primary btn-sm" data-evgo="${i}" data-to="calc">配合を詳しく見る</button><button class="btn-secondary btn-sm" data-evgo="${i}" data-to="support">サポカを見る</button></div>`}
           </div>`;
         }).join("")}</div>
-        <p class="muted" style="margin:14px 0 0;">おすすめは攻略サイトの評価、配合は相性の点数で選んでいます。カッコの中は、その父や母を育てるときの継承元です。衣装が違っても相性は同じです。</p>`;
+        <p class="muted" style="margin:14px 0 0;">おすすめは攻略サイトの評価です。「登録した因子から」は、登録した殿堂入りとフレンド（1人まで）から、赤因子がレースの距離・バ場や脚質に合うか、青因子、相性の順に重みをつけて選んでいます。その下は相性の点数だけで選んだ配合です。カッコの中は、その父や母を育てるときの継承元です。衣装が違っても相性は同じです。</p>`;
     }
     byId("eventBody").addEventListener("change", ev => {
       if (ev.target.id !== "evPick") return;
