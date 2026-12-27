@@ -1576,6 +1576,18 @@
       }));
       return best;
     }
+    // イベントのレースに合わせたサポカ編成（編成画面と同じ選び方：凸数 → 強さ → リンク → 脚質・距離。必須カードは手持ちかレンタル）
+    function evDeckHtml(e, p) {
+      const E = escapeHtml, scn = curScenario(), dist = e.dirt || e.dist === "ダート" ? "ダート" : e.dist, style = (p.style || [])[0] || state.sup.style;
+      const d = buildDeck(scn, dist, style, p.name);
+      const one = s => {
+        const c = s.card;
+        if (!c) return `<span class="tag red">${E(s.type)}枠が空き</span>`;
+        const lb = lbOf(c.id), t = tierOf(scn, c.id);
+        return `<span class="tag${s.rent ? " red" : ""}">${E(c.name)}${s.rent ? "（レンタル）" : lb !== null ? ` ${lb}凸` : ""}${t ? ` 強さ${t}` : ""}</span>`;
+      };
+      return `<div class="muted">サポカ（${E(scn.name.replace(/（.*$/, ""))}・${E(dist)}・${E(style)}）</div><div class="tag-row">${d.slots.map(one).join("")}</div>`;
+    }
     // 日本時間の日付で開催状況を出す
     const jstDay = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
     const dayGap = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
@@ -1619,10 +1631,11 @@
             ${regHtml}
             ${b ? `<div class="muted">${r && r.fit ? "新しく親を育てるなら（相性だけで選んだ場合）<br>" : ""}父 <strong>${E(b.a)}</strong>（${b.ag.map(E).join(" × ")}）<br>母 <strong>${E(b.b)}</strong>（${b.bg.map(E).join(" × ")}）</div>
             <div class="tag-row"><span class="tag ok">相性 ${rankOf(b.s)} ${b.s}点</span></div>` : ""}
+            ${off ? "" : evDeckHtml(e, p)}
             ${off ? "" : `<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn-primary btn-sm" data-evgo="${i}" data-to="calc">配合を詳しく見る</button><button class="btn-secondary btn-sm" data-evgo="${i}" data-to="support">サポカを見る</button></div>`}
           </div>`;
         }).join("")}</div>
-        <p class="muted" style="margin:14px 0 0;">おすすめは攻略サイトの評価です。「登録した因子から」は、登録した殿堂入りとフレンド（1人まで）から、赤因子がレースの距離・バ場や脚質に合うか、青因子、相性の順に重みをつけて選んでいます。その下は相性の点数だけで選んだ配合です。カッコの中は、その父や母を育てるときの継承元です。衣装が違っても相性は同じです。</p>`;
+        <p class="muted" style="margin:14px 0 0;">おすすめは攻略サイトの評価です。「登録した因子から」は、登録した殿堂入りとフレンド（1人まで）から、赤因子がレースの距離・バ場や脚質に合うか、青因子、相性の順に重みをつけて選んでいます。その下は相性の点数だけで選んだ配合です。サポカは編成画面と同じく、手持ちの凸の多いカードから、レースの距離・バ場とウマ娘の脚質に合わせて選んでいます（シナリオは編成画面で選んでいるもの）。カッコの中は、その父や母を育てるときの継承元です。衣装が違っても相性は同じです。</p>`;
     }
     byId("eventBody").addEventListener("change", ev => {
       if (ev.target.id !== "evPick") return;
@@ -1663,11 +1676,11 @@
       const t = (scn && scn.tiers) || {};
       return ["S", "A", "B"].find(k => (t[k] || []).includes(id)) || "";
     }
-    function buildDeck(scn, dist, style) {
+    function buildDeck(scn, dist, style, uma) {
       const cards = [...DATA.cards, ...(scn.cards || [])];
       const find = id => cards.find(c => c.id === id);
       const required = scn.required || [];
-      const T = baseName(state.prefs.targetUma);
+      const T = baseName(uma === undefined ? state.prefs.targetUma : uma);
       const listed = scn.decks?.[dist]?.[style];
       const types = scn.templates?.[dist] || (["中距離", "長距離"].includes(dist) ? DEF_LONG : DEF_SHORT);
       let slots = listed ? listed.map(id => ({ want: find(id), type: find(id)?.type })) : types.map(type => ({ type }));
