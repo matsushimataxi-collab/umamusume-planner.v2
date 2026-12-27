@@ -683,13 +683,15 @@
       sup: defaultSup()
     });
 
-    const defaultSup = () => ({ scenario: "", latest: "", style: "先行", missing: [], have: [], lb: {}, rent: false, custom: [], parents: ["", ""], noUma: [], g1: 0, wins: {}, g1surf: "芝", evKind: "チャンミ", ev: "", noPick: [] });
+    const defaultSup = () => ({ scenario: "", latest: "", style: "先行", missing: [], have: [], lb: {}, rent: false, custom: [], parents: ["", ""], noUma: [], g1: 0, wins: {}, g1surf: "芝", evKind: "チャンミ", ev: "", noPick: [], evUma: "", evStyle: "" });
     const normSup = s => {
       const v = { ...defaultSup(), ...(s || {}) };
       if (!Array.isArray(v.missing)) v.missing = [];
       if (!Array.isArray(v.custom)) v.custom = [];
       if (!Array.isArray(v.noUma)) v.noUma = [];
       if (!Array.isArray(v.noPick)) v.noPick = [];
+      if (typeof v.evUma !== "string") v.evUma = "";
+      if (typeof v.evStyle !== "string") v.evStyle = "";
       if (!Array.isArray(v.have)) v.have = [];
       if (!v.lb || typeof v.lb !== "object" || Array.isArray(v.lb)) v.lb = {};
       v.wins = Object.fromEntries(Object.entries(v.wins && typeof v.wins === "object" ? v.wins : {}).filter(([, x]) => Array.isArray(x)));
@@ -1610,15 +1612,26 @@
       const miss = p => state.sup.noPick.includes(pickKey(p)) || state.sup.noUma.includes(baseName(p.name));
       const picks = [...e.picks].sort((x, y) => miss(x) - miss(y));
       const reds = [...new Set([e.dist === "ダート" ? "マイル" : e.dist, e.dirt ? "ダート" : "芝"])];
+      const own = evOwnPick(e);
+      const STY = ["逃げ", "先行", "差し", "追込"];
       out.innerHTML = `${kinds}
         <label style="margin-bottom:12px;">${kind === "マスターズ" ? "レース" : "開催"}<select id="evPick">${list.map(x => `<option value="${E(x.id)}"${x === e ? " selected" : ""}>${E(x.name)}</option>`).join("")}</select></label>
         <div class="aff-box"><div><strong style="font-size:17px;">${E(e.course)}</strong><div class="muted">${E(e.cond || "")}</div><div class="muted">${mdText(e.start)}〜${mdText(e.end)}</div></div><span class="tag ok" style="flex:none;">${evState(e)}</span></div>
         <div class="tag-row" style="margin-bottom:8px;">${reds.map(r => `<span class="tag red">赤因子: ${r}</span>`).join("")}</div>
         ${e.goal ? `<p class="muted" style="margin:0 0 8px;">目標ステータス: ${E(e.goal)}</p>` : ""}
         ${e.note ? `<p class="muted" style="margin:0 0 8px;">${E(e.note)}</p>` : ""}
+        <div class="card-title" style="margin:16px 0 8px;">育成するウマ娘を選ぶ</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
+          <label style="flex:1 1 180px;margin:0;">ウマ娘<input type="text" id="evUma" list="umaNames" placeholder="例：コパノリッキー" value="${E(state.sup.evUma)}" autocomplete="off" /></label>
+          <label style="flex:0 0 110px;margin:0;">脚質<select id="evStyle">${STY.map(x => `<option${own && own.style[0] === x ? " selected" : ""}>${x}</option>`).join("")}</select></label>
+          ${state.sup.evUma ? `<button class="btn-secondary btn-sm" data-evclear="1">消す</button>` : ""}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">${(own ? [own] : []).map(p => evRow(p, "u")).join("")}</div>
         <div class="card-title" style="margin:16px 0 8px;">合うウマ娘と配合</div>
-        <div style="display:flex;flex-direction:column;gap:10px;">${picks.map(p => {
-          const off = miss(p), b = off ? null : bestPlan(p.name), i = e.picks.indexOf(p);
+        <div style="display:flex;flex-direction:column;gap:10px;">${picks.map(p => evRow(p, e.picks.indexOf(p))).join("")}</div>
+        <p class="muted" style="margin:14px 0 0;">おすすめは攻略サイトの評価です。「登録した因子から」は、登録した殿堂入りとフレンド（1人まで）から、赤因子がレースの距離・バ場や脚質に合うか、青因子、相性の順に重みをつけて選んでいます。その下は相性の点数だけで選んだ配合です。サポカは編成画面と同じく、手持ちの凸の多いカードから、レースの距離・バ場とウマ娘の脚質に合わせて選んでいます（シナリオは編成画面で選んでいるもの）。カッコの中は、その父や母を育てるときの継承元です。衣装が違っても相性は同じです。</p>`;
+      function evRow(p, i) {
+          const off = i !== "u" && miss(p), b = off ? null : bestPlan(baseName(p.name));
           const r = off ? null : regPlan(baseName(p.name), reds, p.style || []);
           const who = q => `${q.fr ? "フレンド" : "自分"}の <strong>${E(q.x.name)}</strong>（青${E(q.x.blueStat || "")}★${q.x.blueStar || 3}${q.x.red ? `・赤${E(q.x.red)}` : ""}${q.x.grand ? `・祖父母 ${E(q.x.grand)}` : ""}）`;
           const regHtml = r && r.fit ? `<div class="muted">登録した因子から<br>親1 ${who(r.p[0])}<br>親2 ${who(r.p[1])}</div>
@@ -1627,17 +1640,26 @@
           return `<div class="list-item"${off ? ' style="opacity:.6"' : ""}>
             <div class="list-top"><div><strong style="font-size:17px;">${E(p.name)}</strong>${p.outfit ? ` <span class="muted">${E(p.outfit)}</span>` : ""}
               <div class="tag-row" style="margin-top:4px;">${(p.style || []).map(s => `<span class="tag blue">${E(s)}</span>`).join("")}${p.star ? `<span class="tag">おすすめ度 ${"★".repeat(p.star)}${"☆".repeat(5 - p.star)}</span>` : ""}</div></div>
-              <button class="btn-secondary btn-sm" data-evmiss="${i}" style="flex:none;">${off ? "戻す" : "持ってない"}</button></div>
+              ${i === "u" ? "" : `<button class="btn-secondary btn-sm" data-evmiss="${i}" style="flex:none;">${off ? "戻す" : "持ってない"}</button>`}</div>
             ${regHtml}
             ${b ? `<div class="muted">${r && r.fit ? "新しく親を育てるなら（相性だけで選んだ場合）<br>" : ""}父 <strong>${E(b.a)}</strong>（${b.ag.map(E).join(" × ")}）<br>母 <strong>${E(b.b)}</strong>（${b.bg.map(E).join(" × ")}）</div>
             <div class="tag-row"><span class="tag ok">相性 ${rankOf(b.s)} ${b.s}点</span></div>` : ""}
             ${off ? "" : evDeckHtml(e, p)}
             ${off ? "" : `<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn-primary btn-sm" data-evgo="${i}" data-to="calc">配合を詳しく見る</button><button class="btn-secondary btn-sm" data-evgo="${i}" data-to="support">サポカを見る</button></div>`}
           </div>`;
-        }).join("")}</div>
-        <p class="muted" style="margin:14px 0 0;">おすすめは攻略サイトの評価です。「登録した因子から」は、登録した殿堂入りとフレンド（1人まで）から、赤因子がレースの距離・バ場や脚質に合うか、青因子、相性の順に重みをつけて選んでいます。その下は相性の点数だけで選んだ配合です。サポカは編成画面と同じく、手持ちの凸の多いカードから、レースの距離・バ場とウマ娘の脚質に合わせて選んでいます（シナリオは編成画面で選んでいるもの）。カッコの中は、その父や母を育てるときの継承元です。衣装が違っても相性は同じです。</p>`;
+      }
+    }
+    // イベント画面で自分で選んだ育成ウマ娘（脚質は選んだもの。未選択なら、おすすめ一覧の同じキャラの脚質）
+    function evOwnPick(e) {
+      const n = (state.sup.evUma || "").trim();
+      if (!n) return null;
+      const hit = e.picks.find(x => baseName(x.name) === baseName(n));
+      const style = state.sup.evStyle || (hit && hit.style && hit.style[0]) || state.sup.style || "先行";
+      return { name: n, style: [style], own: true };
     }
     byId("eventBody").addEventListener("change", ev => {
+      if (ev.target.id === "evUma") { state.sup.evUma = ev.target.value.trim(); state.sup.evStyle = ""; saveState(); renderEvents(); return; }
+      if (ev.target.id === "evStyle") { state.sup.evStyle = ev.target.value; saveState(); renderEvents(); return; }
       if (ev.target.id !== "evPick") return;
       state.sup.ev = ev.target.value;
       saveState();
@@ -1647,7 +1669,8 @@
       const b = ev.target.closest("button");
       if (!b) return;
       if (b.dataset.kind) { state.sup.evKind = b.dataset.kind; saveState(); renderEvents(); return; }
-      const e = DATA.events.find(x => x.id === byId("evPick").value), p = e?.picks[b.dataset.evgo ?? b.dataset.evmiss];
+      if (b.dataset.evclear) { state.sup.evUma = ""; state.sup.evStyle = ""; saveState(); renderEvents(); return; }
+      const e = DATA.events.find(x => x.id === byId("evPick").value), p = b.dataset.evgo === "u" ? evOwnPick(e) : e?.picks[b.dataset.evgo ?? b.dataset.evmiss];
       if (!p) return;
       if (b.dataset.evmiss !== undefined) {
         const k = pickKey(p), s = state.sup, n = baseName(p.name);
