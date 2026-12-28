@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ウマ娘 因子配合プランナー（配布版・空）</title>
+  <link rel="icon" type="image/png" sizes="180x180" href="data:image/png;base64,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" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+  <meta name="apple-mobile-web-app-title" content="配合プランナー" />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #f0f2f8;
+      --text: #181a20;
+      --muted: #5c6375;
+      --primary: #3b66f5;
+      --primary-ink: #ffffff;
+      --accent: #0ea5e9;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --border: #e2e6f0;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(24, 26, 32, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      font: inherit;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-ink);
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      outline: none;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+
+    .empty-box {
+      text-align: center;
+      padding: 24px 14px;
+      border: 1.5px dashed var(--border);
+      border-radius: 14px;
+      background: #fafbfe;
+    }
+    .empty-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .empty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .list-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .tag.blue { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .tag.red { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .tag.ok { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 0 8px;
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      gap: 6px;
+    }
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 4px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+    }
+    .nav-btn.active {
+      background: #eff4ff;
+      color: var(--primary);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(16px);
+      background: #181a20;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .deck-row { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .deck-no { width: 36px; height: 42px; display: grid; place-items: center; border-radius: 6px; border: 1px solid rgba(0,0,0,.25); font-weight: 800; font-size: 18px; }
+    .check { flex-direction: row; align-items: center; font-size: 13px; color: var(--text); margin-top: 12px; }
+    .check input { width: 20px; height: 20px; }
+    .plan-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+    .plan-in label { margin: 0; min-width: 0; }
+    #evUmaWrap, #freeUmaWrap { grid-column: 1 / -1; }
+    #freeDistWrap:not(.hidden) ~ #scnWrap { grid-column: 1 / -1; }
+    .ev-kinds { display: grid; grid-template-columns: 1.1fr 1.3fr 1.3fr .8fr; gap: 6px; margin-bottom: 12px; }
+    .ev-kinds button { padding: 11px 2px; font-size: 13px; }
+    summary { cursor: pointer; font-weight: 800; padding: 12px 14px; background: var(--surface-2); border-radius: 12px; }
+    .g1-row { padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .g1-cells { display: grid; grid-template-columns: repeat(3, 1fr) 6px repeat(3, 1fr) 1.25fr; gap: 4px; margin-top: 8px; }
+    .g1-cells button { padding: 10px 0; font-size: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 9px; }
+    .g1-cells button:nth-child(4) { grid-column: 5; }
+    .g1-cells [aria-pressed=true] { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .aff-box { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #eff4ff; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+    .aff-num { font-size: 28px; font-weight: 800; color: var(--primary); white-space: nowrap; }
+    .aff-num small { font-size: 14px; }
+    .plan-gp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .plan-gp > div { background: var(--surface-2); border-radius: 11px; padding: 10px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .plan-gp button { margin-top: auto; }
+    .plan-step { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .plan-step button { margin-top: 6px; }
+    .type-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px; padding: 4px; }
+    .seg button { background: transparent; color: var(--muted); padding: 10px 6px; font-size: 14px; }
+    .seg button[aria-pressed=true] { background: var(--surface); color: var(--primary); box-shadow: 0 1px 4px rgba(24,26,32,.12); }
+    .seg.three { grid-template-columns: repeat(3, 1fr); }
+    .seg.three button { font-size: 12px; padding: 8px 4px; }
+    .guide { background: #eff4ff; border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.6; color: var(--text); }
+    .guide ol { margin: 4px 0 0; padding-left: 1.3em; }
+    .guide b { color: var(--primary); }
+    .stars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .stars button { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 10px 0; font-size: 14px; }
+    .stars button[aria-pressed=true] { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .hint { font-size: 12px; font-weight: 500; color: var(--warn); }
+    .field-help { font-size: 12px; font-weight: 500; color: var(--muted); }
+    .own-count { display: flex; align-items: baseline; gap: 6px; margin: 14px 0 6px; font-weight: 700; font-size: 13px; color: var(--muted); }
+    .own-count strong { font-size: 28px; color: var(--ok); line-height: 1; }
+    .meter { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+    .meter i { display: block; height: 100%; background: var(--ok); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+    .chips button { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; font-size: 12px; border-radius: 999px; }
+    .chips button[aria-pressed=true] { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .bulk { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+    .ck { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+    .ck.cards { grid-template-columns: minmax(0, 1fr); }
+    .ck button { display: flex; align-items: center; gap: 10px; text-align: left; background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 10px; font-size: 14px; line-height: 1.3; min-height: 46px; }
+    .ck button::before { content: "✓"; flex: none; width: 24px; height: 24px; display: grid; place-items: center; border: 2px solid var(--border); border-radius: 7px; color: transparent; font-weight: 800; }
+    .ck button[aria-pressed=true] { border-color: #bbf7d0; background: #f0fdf4; }
+    .ck button[aria-pressed=true]::before { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .ck button[aria-pressed=false] { color: var(--muted); }
+    .ck .nm { flex: 1; min-width: 0; }
+    .ck .nm small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+    .own-row { display: flex; gap: 6px; align-items: stretch; }
+    .own-row button { flex: 1; min-width: 0; }
+    select.lb { width: 96px; flex: none; padding: 8px 6px; font-size: 13px; }
+    .own-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--surface-2); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; font-weight: 700; }
+    .toast.act { pointer-events: auto; white-space: normal; width: max-content; max-width: calc(100% - 24px); display: flex; align-items: center; gap: 10px; border-radius: 14px; padding: 8px 8px 8px 14px; }
+    .toast button { background: #fff; color: #181a20; padding: 7px 12px; font-size: 12px; border-radius: 10px; flex: none; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="data:image/png;base64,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" alt="" width="40" height="40" style="border-radius:10px; flex:none;" onerror="this.remove()" />
+    <div class="brand" style="flex:1;">
+      <div class="brand-title">ウマ娘 因子配合プランナー</div>
+      <div class="brand-sub">配布版（初期データ0件・端末内保存）</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary btn-sm" id="btnOpenData">データ</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: 育成プラン（ウマ娘を選ぶ → 配合 → サポカ → ほかのおすすめ） -->
+    <section id="tab-calc">
+      <div class="card">
+        <div class="card-title">何を育てる？</div>
+        <div class="ev-kinds" id="planKinds" role="group" aria-label="目的"></div>
+        <div id="evHead"></div>
+        <div class="plan-in">
+          <label id="evUmaWrap">育てるウマ娘（持ち馬から）<select id="evUma"></select></label>
+          <label id="freeUmaWrap">育てるウマ娘<input type="text" id="targetUma" list="umaNames" placeholder="例：オグリキャップ" /></label>
+          <label id="freeDistWrap">目標距離
+            <select id="targetDist">
+              <option value="短距離">短距離</option>
+              <option value="マイル">マイル</option>
+              <option value="中距離" selected>中距離</option>
+              <option value="長距離">長距離</option>
+              <option value="ダート">ダート</option>
+            </select>
+          </label>
+          <label>脚質<select id="supStyle"><option>逃げ</option><option>先行</option><option>差し</option><option>追込</option></select></label>
+          <label id="scnWrap">シナリオ<select id="supScenario"></select></label>
+        </div>
+      </div>
+
+      <div class="card" id="mixCard" style="scroll-margin-top:76px;">
+        <div class="card-title"><span>配合</span><button class="btn-secondary btn-sm" onclick="goOwn('u')">持ち馬を直す</button></div>
+        <div id="mixSum"></div>
+        <details id="idealCard" style="scroll-margin-top:76px;margin-top:12px;"><summary>配合をくわしく見る・父母を選び直す</summary>
+          <div id="idealResults" style="margin-top:12px;"></div>
+          <div class="hidden" id="g1Card" style="scroll-margin-top:76px;margin-top:22px;">
+            <div class="card-title">共通G1の計算</div>
+            <div id="g1Body"></div>
+          </div>
+        </details>
+        <details id="topCard" style="margin-top:10px;"><summary>登録した因子の組み合わせ Top 5</summary>
+          <div class="grid-2" style="margin-top:12px;">
+            <label>重視する青因子
+              <select id="targetBlue">
+                <option value="スピード">スピード</option>
+                <option value="スタミナ">スタミナ</option>
+                <option value="パワー">パワー</option>
+                <option value="根性">根性</option>
+                <option value="賢さ">賢さ</option>
+              </select>
+            </label>
+            <label>欲しい白因子（カンマ区切り可）<input type="text" id="targetWhite" placeholder="例：地固め, 尻尾上がり" /></label>
+          </div>
+          <div class="muted" id="poolSummary" style="margin:8px 0;">自分0 / フレンド0</div>
+          <div id="calcResults"></div>
+        </details>
+      </div>
+
+      <div class="card" id="supCard">
+        <div class="card-title"><span id="supTitle">サポカ編成</span><button class="btn-secondary btn-sm" id="btnSupReset">サポカを直す</button></div>
+        <div id="supGoal"></div>
+        <div id="supDeck"></div>
+        <label class="check" id="supRentWrap"><input type="checkbox" id="supRent" />持っていないカード1枚をレンタルで使う</label>
+        <details id="supNoteWrap" style="margin-top:12px;"><summary>編成メモ</summary><div id="supNote" class="muted" style="margin-top:10px;"></div></details>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+          <button class="btn-secondary btn-sm" id="btnAddScenario">+ シナリオを足す</button>
+          <button class="btn-danger btn-sm hidden" id="btnDelScenario">このシナリオを削除</button>
+        </div>
+      </div>
+
+      <div class="card" id="othersCard">
+        <div class="card-title">このイベントのほかのおすすめ</div>
+        <div id="eventBody"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 因子登録（自分の因子・フレンドの因子） -->
+    <section id="tab-factors" class="hidden">
+      <div class="card">
+        <div class="card-title"><span>因子を登録</span></div>
+        <div class="guide">「おすすめ組み合わせ」は、<b>自分の因子</b>1人と<b>フレンドの因子</b>1人を組み合わせて点数を出します。両方に1人以上登録してください。
+          <ol><li><b>自分の因子</b>: 殿堂入りした自分のウマ娘の因子</li><li><b>フレンドの因子</b>: レンタルで借りたい人のウマ娘の因子</li></ol>
+        </div>
+        <div class="seg" role="group" aria-label="登録する因子" style="margin-top:12px;">
+          <button id="fkMine" data-fk="mine"></button>
+          <button id="fkFriends" data-fk="friends"></button>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button class="btn-primary" id="btnAddFactor" style="flex:1;">+ 1人登録する</button>
+          <button class="btn-secondary" id="btnPasteFactor" style="flex:1;">文章から読み取る</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span id="factorListTitle"></span></div>
+        <div id="mineList"></div>
+        <div id="friendList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 持ってるウマ娘・サポカ -->
+    <section id="tab-own" class="hidden">
+      <div class="card">
+        <div class="card-title"><span>持ってるウマ娘・サポカ</span></div>
+        <div class="guide">持っているものに<b>チェック</b>を付けます。チェックがないウマ娘・サポカは、「育成プラン」の候補から外れます。同じウマ娘でも<b>衣装・カードごと</b>に分けて登録できます。あとから追加されたサポカや衣装は、チェックなしから始まります。</div>
+        <div class="seg" role="group" aria-label="登録するもの" style="margin-top:12px;">
+          <button id="okUma" data-ok="u"></button>
+          <button id="okCard" data-ok="c"></button>
+        </div>
+        <div class="own-count" id="ownCount"></div>
+        <div class="meter"><i id="ownMeter"></i></div>
+        <input type="search" id="ownQ" style="margin-top:12px;" />
+        <div class="chips" id="ownTypes" role="group" aria-label="タイプ"></div>
+        <div class="chips" id="ownFilter" role="group" aria-label="表示" style="margin-top:10px;"></div>
+        <div class="bulk"><button class="btn-secondary btn-sm" id="ownAll"></button><button class="btn-secondary btn-sm" id="ownNone"></button></div>
+        <div class="ck" id="ownList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="calc">
+      <span>配合・サポカ</span>
+      <strong>育成プラン</strong>
+    </button>
+    <button class="nav-btn" data-tab="factors">
+      <span>登録</span>
+      <strong>因子</strong>
+    </button>
+    <button class="nav-btn" data-tab="own">
+      <span>登録</span>
+      <strong>持ってる</strong>
+    </button>
+  </nav>
+
+  <!-- 登録・編集モーダル -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal">
+      <div class="card-title">
+        <span id="editModalTitle">因子を登録</span>
+        <button class="btn-secondary btn-sm" id="btnCloseEdit">閉じる</button>
+      </div>
+      <div class="grid-2">
+        <label>
+          ウマ娘名（必須）
+          <input type="text" id="fName" list="umaNames" placeholder="例：マルゼンスキー" autocomplete="off" />
+          <span class="hint hidden" id="fNameHint">相性データにない名前です。このままでも登録できます。</span>
+        </label>
+        <label id="fIdWrap">
+          トレーナーID（任意）
+          <input type="text" id="fTrainerId" placeholder="例：123456789" />
+        </label>
+        <label>
+          青因子
+          <select id="fBlueStat">
+            <option value="スピード">スピード</option>
+            <option value="スタミナ">スタミナ</option>
+            <option value="パワー">パワー</option>
+            <option value="根性">根性</option>
+            <option value="賢さ">賢さ</option>
+          </select>
+        </label>
+        <label>
+          青因子 ★数
+          <input type="hidden" id="fBlueStar" value="3" />
+          <div class="stars" data-for="fBlueStar"><button type="button" data-v="1">★1</button><button type="button" data-v="2">★2</button><button type="button" data-v="3">★3</button></div>
+        </label>
+        <label>
+          赤因子（適性）
+          <select id="fRedKind"></select>
+        </label>
+        <label id="fRedStarWrap">
+          赤因子 ★数
+          <input type="hidden" id="fRedStar" value="3" />
+          <div class="stars" data-for="fRedStar"><button type="button" data-v="1">★1</button><button type="button" data-v="2">★2</button><button type="button" data-v="3">★3</button></div>
+        </label>
+        <label>
+          祖父母1（任意）
+          <input type="text" id="fGrand1" list="umaNames" placeholder="例：シンボリルドルフ" autocomplete="off" />
+        </label>
+        <label>
+          祖父母2（任意）
+          <input type="text" id="fGrand2" list="umaNames" placeholder="例：オグリキャップ" autocomplete="off" />
+        </label>
+      </div>
+      <label>
+        白因子（任意・カンマや改行で区切って複数）
+        <textarea id="fWhite" placeholder="例：地固め, 中距離直線○, 末脚"></textarea>
+        <span class="field-help">育成プランの「欲しい白因子」と同じ言葉で書くと一致として数えます。</span>
+      </label>
+      <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+        <button class="btn-danger btn-sm hidden" id="btnDeleteEntry">削除</button>
+        <button class="btn-secondary hidden" id="btnSaveNext">保存して次を登録</button>
+        <button class="btn-primary" id="btnSaveEntry">保存する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 一括貼付モーダル -->
+  <div class="modal-backdrop" id="pasteModal">
+    <div class="modal">
+      <div class="card-title">
+        <span id="pasteModalTitle">募集文・メモから一括登録</span>
+        <button class="btn-secondary btn-sm" id="btnClosePaste">閉じる</button>
+      </div>
+      <p class="muted" style="margin:0;">
+        Xや因子検索サイトのテキストを貼り付けると、ウマ娘名・ID・青★・赤因子・白因子を自動で読み取ります。
+      </p>
+      <textarea id="pasteInput" placeholder="例：ID 987654321 オグリキャップ 青9 スピード3 中距離3 地固め 尻尾上がり"></textarea>
+      <button class="btn-primary" id="btnRunPaste">解析して追加</button>
+    </div>
+  </div>
+
+  <!-- データ管理モーダル -->
+  <div class="modal-backdrop" id="dataModal">
+    <div class="modal">
+      <div class="card-title">
+        <span>データ管理（JSONバックアップ・復元）</span>
+        <button class="btn-secondary btn-sm" id="btnCloseData">閉じる</button>
+      </div>
+      <p class="muted" style="margin:0;">
+        登録データは端末のブラウザにのみ保存されます。別端末への引き継ぎやバックアップに使えます。
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-secondary btn-sm" id="btnCopyJson">JSONをコピー</button>
+        <button class="btn-secondary btn-sm" id="btnDownloadJson">ファイル保存</button>
+        <button class="btn-primary btn-sm" id="btnAddJson">追加で取り込む</button>
+        <button class="btn-secondary btn-sm" id="btnImportJson">JSONから復元</button>
+      </div>
+      <p class="muted" style="margin:0;">「追加で取り込む」は今の登録を残したまま足します。「JSONから復元」は今の登録をすべて置き換えます。</p>
+      <textarea id="jsonBox" placeholder="ここにJSONが表示されます。貼り付けて「追加で取り込む」か「JSONから復元」を押してください。"></textarea>
+      <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span class="muted">全データを空に戻す</span>
+        <button class="btn-danger btn-sm" id="btnWipeAll">全データ消去</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- シナリオ追加モーダル -->
+  <div class="modal-backdrop" id="scnModal">
+    <div class="modal">
+      <div class="card-title">
+        <span>新しいシナリオを追加</span>
+        <button class="btn-secondary btn-sm" id="btnCloseScn">閉じる</button>
+      </div>
+      <p class="muted" style="margin:0;">6枠のタイプを決めると、登録済みのサポカから自動で組みます。</p>
+      <div class="grid-2">
+        <label>シナリオ名<input type="text" id="sName" /></label>
+        <label>必須サポカのキャラ名（任意）<input type="text" id="sReq" /></label>
+        <label>必須サポカのタイプ<select id="sReqType"></select></label>
+      </div>
+      <strong style="font-size:13px;">短距離・マイル・ダートの6枠</strong>
+      <div class="type-grid" id="sShort"></div>
+      <strong style="font-size:13px;">中距離・長距離の6枠</strong>
+      <div class="type-grid" id="sLong"></div>
+      <button class="btn-primary" id="btnSaveScn">追加する</button>
+      <div style="border-top:1px solid var(--border); padding-top:12px;">
+        <p class="muted" style="margin:0 0 8px;">追加したシナリオは、この端末だけに保存されます。サイトを見る全員に反映するには、下のボタンでコピーした内容でGitHubのdata.jsonを置き換えてください。</p>
+        <button class="btn-secondary btn-sm" id="btnCopyData">data.jsonの中身をコピー</button>
+      </div>
+    </div>
+  </div>
+
+  <datalist id="umaNames"></datalist>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "uma_factor_planner_empty_v1";
+    const byId = id => document.getElementById(id);
+
+    // 配布用：初期データは完全に空
+    const defaultState = () => ({
+      friends: [],
+      mine: [],
+      prefs: {
+        targetUma: "",
+        targetDist: "中距離",
+        targetBlue: "スピード",
+        targetWhite: ""
+      },
+      sup: defaultSup()
+    });
+
+    const defaultSup = () => ({ scenario: "", latest: "", style: "先行", missing: [], have: [], lb: {}, rent: false, custom: [], parents: ["", ""], noUma: [], noOut: [], outSeen: null, g1: 0, wins: {}, g1surf: "芝", evKind: "チャンミ", ev: "", noPick: [], evUma: "", evStyle: "", evFriend: {}, goal: "battle", drill: "", planFor: null });
+    const normSup = s => {
+      const v = { ...defaultSup(), ...(s || {}) };
+      if (!Array.isArray(v.missing)) v.missing = [];
+      if (!Array.isArray(v.custom)) v.custom = [];
+      if (!Array.isArray(v.noUma)) v.noUma = [];
+      if (!Array.isArray(v.noOut)) v.noOut = [];
+      if (!Array.isArray(v.outSeen)) v.outSeen = null;
+      if (!Array.isArray(v.noPick)) v.noPick = [];
+      if (typeof v.evUma !== "string") v.evUma = "";
+      if (typeof v.evStyle !== "string") v.evStyle = "";
+      if (typeof v.drill !== "string") v.drill = "";
+      if (v.goal !== "score") v.goal = "battle";
+      if (!v.evFriend || typeof v.evFriend !== "object" || Array.isArray(v.evFriend)) v.evFriend = {};
+      if (!Array.isArray(v.have)) v.have = [];
+      if (!v.lb || typeof v.lb !== "object" || Array.isArray(v.lb)) v.lb = {};
+      v.wins = Object.fromEntries(Object.entries(v.wins && typeof v.wins === "object" ? v.wins : {}).filter(([, x]) => Array.isArray(x)));
+      if (!Array.isArray(v.parents)) v.parents = ["", ""];
+      v.custom = v.custom.filter(c => c && c.id && c.name && c.templates);
+      return v;
+    };
+
+    // 衣装の持ってる判定。noUma=1着も持ってないキャラ、noOut=キャラは持っているが、その衣装は持ってない
+    const outs = () => Array.isArray(DATA.outfits) ? DATA.outfits : [];
+    const outMissing = o => state.sup.noUma.includes(o.name) || state.sup.noOut.includes(o.id);
+    function setOut(o, on) {
+      const s = state.sup, mates = outs().filter(x => x.name === o.name).map(x => x.id);
+      if (on) {
+        if (s.noUma.includes(o.name)) { s.noUma = s.noUma.filter(n => n !== o.name); s.noOut = [...new Set([...s.noOut, ...mates])]; }
+        s.noOut = s.noOut.filter(x => x !== o.id);
+      } else if (!outMissing(o)) {
+        s.noOut = [...s.noOut, o.id];
+        if (mates.every(x => s.noOut.includes(x))) { s.noUma = [...s.noUma, o.name]; s.noOut = s.noOut.filter(x => !mates.includes(x)); }
+      }
+      s.parents = (s.parents || ["", ""]).map(p => s.noUma.includes(p) ? "" : p);
+    }
+    const outSnap = () => { const { noUma, noOut, noPick, parents } = state.sup; return { noUma: [...noUma], noOut: [...noOut], noPick: [...noPick], parents: [...(parents || ["", ""])] }; };
+    // イベントのおすすめ（通称）が、どの衣装のことか
+    function pickOut(p) {
+      const w = p.outfit || "", a = outs().filter(o => o.name === baseName(p.name));
+      return a.find(o => o.o === w || (o.a || []).includes(w)) || (!w || w.startsWith("覚醒") ? a.find(o => o.o === "通常") : null) || null;
+    }
+    const pickMissing = p => { const o = pickOut(p); return state.sup.noPick.includes(pickKey(p)) || (o ? outMissing(o) : state.sup.noUma.includes(baseName(p.name))); };
+    // 初回は今までの登録を衣装に引き継ぐ。あとから増えた衣装は「持ってない」から始める
+    function syncOutfits() {
+      const s = state.sup, all = outs();
+      if (!all.length) return;
+      if (!s.outSeen) {
+        (DATA.events || []).flatMap(e => e.picks).forEach(p => {
+          const k = pickKey(p), o = pickOut(p);
+          if (o && !(p.outfit || "").startsWith("覚醒") && s.noPick.includes(k)) { if (!outMissing(o)) setOut(o, false); s.noPick = s.noPick.filter(x => x !== k); }
+        });
+      } else {
+        const add = all.filter(o => !s.outSeen.includes(o.id));
+        if (!add.length) return;
+        add.forEach(o => { if (!outMissing(o)) setOut(o, false); });
+        toast(`新しい衣装 ${add.length}着が増えました。「持ってる」タブでチェックできます`);
+      }
+      s.outSeen = all.map(o => o.id);
+      saveState();
+    }
+
+    // サポカの持ってる判定。opt のカード（あとから足したカード）は have に入っているときだけ持ってる、それ以外は missing にないとき持ってる
+    function cardMissing(id) {
+      const c = DATA.cards.find(x => x.id === id);
+      return c && c.opt ? !state.sup.have.includes(id) : state.sup.missing.includes(id);
+    }
+    function setCardOwned(id, on) {
+      const s = state.sup, c = DATA.cards.find(x => x.id === id);
+      if (c && c.opt) s.have = on ? [...new Set([...s.have, id])] : s.have.filter(x => x !== id);
+      else s.missing = on ? s.missing.filter(x => x !== id) : [...new Set([...s.missing, id])];
+    }
+    const cardNoList = () => DATA.cards.filter(c => cardMissing(c.id)).map(c => c.id);
+    const lbOf = id => { const n = Number(state.sup.lb[id]); return Number.isFinite(n) ? n : null; };
+
+    // data.json の内容（相性表・サポカ・シナリオ）
+    let DATA = { updated: "", scenarios: [], cards: [], relations: {} };
+    let dataStatus = "loading";
+
+    let state = loadState();
+    let editContext = { kind: "friends", index: -1 };
+    let pasteKind = "friends";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          friends: Array.isArray(parsed.friends) ? parsed.friends : [],
+          mine: Array.isArray(parsed.mine) ? parsed.mine : [],
+          prefs: { ...defaultState().prefs, ...(parsed.prefs || {}) },
+          sup: normSup(parsed.sup)
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateSummary();
+    }
+
+    // undo を渡すと「元に戻す」ボタン付きで少し長めに出す
+    function toast(msg, undo) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.toggle("act", !!undo);
+      if (undo) {
+        const b = document.createElement("button");
+        b.textContent = "元に戻す";
+        b.onclick = () => { el.classList.remove("show", "act"); undo(); };
+        el.appendChild(b);
+      }
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show", "act"), undo ? 5000 : 1900);
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function parseWhites(text) {
+      return String(text || "")
+        .split(/[,、\n\/／・]+/)
+        .map(x => x.trim())
+        .filter(Boolean);
+    }
+
+    // タブ切替
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
+        ["calc", "factors", "own"].forEach(t => {
+          document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+        });
+        if (tab === "calc") renderPlan();
+        if (tab === "factors") renderFactors();
+        if (tab === "own") renderOwn();
+      });
+    });
+
+    function switchTab(tab) {
+      document.querySelector(`.nav-btn[data-tab="${tab}"]`).click();
+      scrollTo(0, 0);
+    }
+    // 因子タブを、自分の因子かフレンドの因子を開いた状態で表示
+    let factorKind = "mine";
+    window.goFactor = function(kind) { factorKind = kind; switchTab("factors"); };
+    // 持ってるタブを、ウマ娘かサポカを開いた状態で表示
+    let ownKind = "u", ownFilter = "all", ownType = "all";
+    window.goOwn = function(kind) { if (kind && kind !== ownKind) { ownKind = kind; byId("ownQ").value = ""; } switchTab("own"); };
+
+    function updateSummary() {
+      document.getElementById("poolSummary").textContent =
+        `自分${state.mine.length} / フレンド${state.friends.length}`;
+    }
+
+    function emptyCardHtml(kind) {
+      if (kind === "friends") {
+        return `
+          <div class="empty-box">
+            <div class="empty-title">フレンドの因子がまだ0人です</div>
+            <div class="muted">レンタルで借りたい人のウマ娘を登録すると、配合の相手として使われます。</div>
+            <div class="empty-actions">
+              <button class="btn-primary btn-sm" onclick="openEdit('friends', -1)">+ 1人登録する</button>
+              <button class="btn-secondary btn-sm" onclick="openPaste('friends')">文章から読み取る</button>
+            </div>
+          </div>`;
+      }
+      if (kind === "mine") {
+        return `
+          <div class="empty-box">
+            <div class="empty-title">自分の因子がまだ0人です</div>
+            <div class="muted">殿堂入りした自分のウマ娘を登録すると、相性や被りを判定して配合を計算します。</div>
+            <div class="empty-actions">
+              <button class="btn-primary btn-sm" onclick="openEdit('mine', -1)">+ 1人登録する</button>
+              <button class="btn-secondary btn-sm" onclick="openPaste('mine')">文章から読み取る</button>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="empty-box">
+          <div class="empty-title">おすすめ組み合わせには因子の登録が必要です</div>
+          <div class="muted">自分の因子 ${state.mine.length}人・フレンドの因子 ${state.friends.length}人。両方に1人以上登録すると、ここに上位5組が出ます。下の「父母からの育成プラン」は登録しなくても使えます。</div>
+          <div class="empty-actions">
+            <button class="${state.mine.length ? "btn-secondary" : "btn-primary"} btn-sm" onclick="goFactor('mine')">自分の因子を登録</button>
+            <button class="${!state.mine.length || state.friends.length ? "btn-secondary" : "btn-primary"} btn-sm" onclick="goFactor('friends')">フレンドの因子を登録</button>
+          </div>
+        </div>`;
+    }
+
+    function renderFactors() {
+      const k = factorKind;
+      byId("fkMine").textContent = `自分の因子 ${state.mine.length}人`;
+      byId("fkFriends").textContent = `フレンドの因子 ${state.friends.length}人`;
+      byId("fkMine").setAttribute("aria-pressed", k === "mine");
+      byId("fkFriends").setAttribute("aria-pressed", k === "friends");
+      byId("factorListTitle").textContent = k === "mine" ? `登録した自分の因子（${state.mine.length}人）` : `登録したフレンドの因子（${state.friends.length}人）`;
+      byId("mineList").classList.toggle("hidden", k !== "mine");
+      byId("friendList").classList.toggle("hidden", k !== "friends");
+      renderList(k);
+    }
+    document.querySelectorAll("[data-fk]").forEach(b => b.onclick = () => { factorKind = b.dataset.fk; renderFactors(); });
+
+    function renderList(kind) {
+      const list = state[kind];
+      const container = document.getElementById(kind === "friends" ? "friendList" : "mineList");
+      if (!list.length) {
+        container.innerHTML = emptyCardHtml(kind);
+        return;
+      }
+      container.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;">` + list.map((item, idx) => `
+        <div class="list-item">
+          <div class="list-top">
+            <div>
+              <strong>${escapeHtml(item.name || "名称未設定")}</strong>
+              ${item.trainerId ? `<span class="muted">（ID: ${escapeHtml(item.trainerId)}）</span>` : ""}
+              ${item.grand ? `<div class="muted">祖父母: ${escapeHtml(item.grand)}</div>` : ""}
+            </div>
+            <button class="btn-secondary btn-sm" onclick="openEdit('${kind}', ${idx})">編集</button>
+          </div>
+          <div class="tag-row">
+            <span class="tag blue">青: ${escapeHtml(item.blueStat)} ★${item.blueStar || 3}</span>
+            ${item.red ? `<span class="tag red">赤: ${escapeHtml(item.red)}</span>` : ""}
+            ${(item.whites || []).map(w => `<span class="tag">${escapeHtml(w)}</span>`).join("")}
+          </div>
+        </div>
+      `).join("") + `</div>`;
+    }
+
+    function scorePair(friend, mine, prefs) {
+      let score = 0;
+      const reasons = [];
+      const targetUma = (prefs.targetUma || "").trim();
+
+      // キャラ被りペナルティ
+      if (targetUma && (friend.name === targetUma || mine.name === targetUma)) {
+        score -= 40;
+        reasons.push("育成対象と被りあり");
+      }
+      if (friend.name && mine.name && friend.name === mine.name) {
+        score -= 50;
+        reasons.push("親子でキャラ被り");
+      }
+      if (friend.grand && mine.grand && friend.grand === mine.grand) {
+        score -= 20;
+        reasons.push("祖父母被り");
+      }
+
+      // 相性の点数（祖父母を登録していれば3代ぶん）
+      const T = baseName(targetUma), F = baseName(friend.name), M = baseName(mine.name);
+      if (AFF.of[T] && AFF.of[F] && AFF.of[M]) {
+        let pt = aff(T, F) + aff(T, M) + aff(F, M), known = 0;
+        [[friend, F], [mine, M]].forEach(([p, P]) => {
+          parseWhites(p.grand).slice(0, 2).map(baseName).forEach(g => {
+            if (AFF.of[g]) known++;
+            pt += aff(T, P, g);
+          });
+        });
+        score += Math.round(pt / 3);
+        reasons.push(known === 4 ? `相性${rankOf(pt)} ${pt}点` : `相性${pt}点（祖父母${known}/4人で計算）`);
+      }
+
+      // 青因子評価
+      [friend, mine].forEach(p => {
+        const star = Number(p.blueStar || 1);
+        if (p.blueStat === prefs.targetBlue) {
+          score += star * 12;
+          reasons.push(`${p.blueStat}★${star}一致`);
+        } else {
+          score += star * 3;
+        }
+      });
+
+      // 赤因子（距離一致）
+      [friend, mine].forEach(p => {
+        if (p.red && p.red.includes(prefs.targetDist)) {
+          score += 22;
+          reasons.push(`赤:${p.red}`);
+        }
+      });
+
+      // 白因子一致
+      const wanted = parseWhites(prefs.targetWhite);
+      const poolWhites = [...(friend.whites || []), ...(mine.whites || [])];
+      const matched = wanted.filter(w => poolWhites.some(pw => pw.includes(w) || w.includes(pw)));
+      if (matched.length) {
+        score += matched.length * 15;
+        reasons.push(`白一致: ${matched.join(", ")}`);
+      }
+
+      // 名前違いによる相性ボーナス（簡易）
+      if (friend.name && mine.name && friend.name !== mine.name) {
+        score += 10;
+      }
+
+      return { score, reasons, matchedCount: matched.length };
+    }
+
+    // 自由に選ぶときの入力と、青・白因子の条件を保存
+    function readPrefs() {
+      state.prefs = { targetUma: byId("targetUma").value, targetDist: byId("targetDist").value, targetBlue: byId("targetBlue").value, targetWhite: byId("targetWhite").value };
+      saveState();
+    }
+    function renderTop5(c) {
+      updateSummary();
+      const prefs = { ...state.prefs, targetUma: c.uma, targetDist: c.dist };
+      const out = document.getElementById("calcResults");
+      if (!state.friends.length || !state.mine.length) {
+        out.innerHTML = emptyCardHtml("calc");
+        return;
+      }
+
+      const combos = [];
+      state.friends.forEach((f, fi) => {
+        state.mine.forEach((m, mi) => {
+          const evalRes = scorePair(f, m, prefs);
+          combos.push({ f, m, fi, mi, ...evalRes });
+        });
+      });
+
+      combos.sort((a, b) => b.score - a.score);
+      const top5 = combos.slice(0, 5);
+
+      out.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px;">` + top5.map((c, idx) => `
+        <div class="list-item">
+          <div class="list-top">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="rank-badge">#${idx + 1}</span>
+              <strong>${escapeHtml(c.f.name)} × ${escapeHtml(c.m.name)}</strong>
+            </div>
+            <span class="tag ok">スコア ${c.score}</span>
+          </div>
+          <div class="muted">
+            フレンド: ${escapeHtml(c.f.name)}（${escapeHtml(c.f.blueStat)}★${c.f.blueStar || 3}）
+            ${c.f.trainerId ? `・ID: ${escapeHtml(c.f.trainerId)}` : ""}
+          </div>
+          <div class="muted">
+            手持ち: ${escapeHtml(c.m.name)}（${escapeHtml(c.m.blueStat)}★${c.m.blueStar || 3}）
+          </div>
+          <div class="tag-row">
+            ${c.reasons.length ? c.reasons.map(r => `<span class="tag">${escapeHtml(r)}</span>`).join("") : `<span class="tag">基本相性</span>`}
+            ${c.f.trainerId ? `<button class="btn-secondary btn-sm" onclick="copyText('${escapeHtml(c.f.trainerId)}', 'IDをコピーしました')">IDコピー</button>` : ""}
+          </div>
+        </div>
+      `).join("") + `</div>`;
+    }
+
+    function copyText(text, msg) {
+      navigator.clipboard?.writeText(text).then(() => toast(msg)).catch(() => toast("コピーできませんでした"));
+    }
+
+    // 編集モーダル
+    window.openEdit = function(kind, index) {
+      editContext = { kind, index };
+      const isEdit = index >= 0;
+      const item = isEdit ? state[kind][index] : {
+        name: "", trainerId: "", blueStat: "スピード", blueStar: 3, red: "", grand: "", whites: []
+      };
+      document.getElementById("editModalTitle").textContent =
+        (kind === "friends" ? "フレンドの因子" : "自分の因子") + (isEdit ? "を編集" : "を登録");
+      document.getElementById("btnSaveNext").classList.toggle("hidden", isEdit);
+      document.getElementById("fIdWrap").classList.toggle("hidden", kind !== "friends");
+      document.getElementById("fName").value = item.name || "";
+      document.getElementById("fTrainerId").value = item.trainerId || "";
+      document.getElementById("fBlueStat").value = item.blueStat || "スピード";
+      setStars("fBlueStar", item.blueStar || 3);
+      setRed(item.red || "");
+      const gp = parseWhites(item.grand);
+      document.getElementById("fGrand1").value = gp[0] || "";
+      document.getElementById("fGrand2").value = gp.slice(1).join(", ");
+      nameHint();
+      document.getElementById("fWhite").value = (item.whites || []).join(", ");
+      document.getElementById("btnDeleteEntry").classList.toggle("hidden", !isEdit);
+      document.getElementById("editModal").classList.add("open");
+    };
+
+    // ★1〜3のボタン
+    function setStars(id, v) {
+      byId(id).value = String(v);
+      document.querySelectorAll(`.stars[data-for="${id}"] button`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === String(v)));
+    }
+    document.querySelectorAll(".stars").forEach(g => g.addEventListener("click", e => {
+      const b = e.target.closest("[data-v]");
+      if (b) setStars(g.dataset.for, b.dataset.v);
+    }));
+    // 赤因子は「種類」と「★数」を選んで、これまでと同じ「中距離★3」の形で保存する
+    const RED_KINDS = ["短距離", "マイル", "中距離", "長距離", "ダート", "芝", "逃げ", "先行", "差し", "追込"];
+    let redKeep = "";
+    function setRed(red) {
+      const m = String(red).trim().match(new RegExp(`^(${RED_KINDS.join("|")})\\s*[★*]?\\s*([1-3])?$`));
+      redKeep = red && !m ? red : "";
+      const sel = byId("fRedKind");
+      sel.innerHTML = `<option value="">なし・不明</option>` + RED_KINDS.map(k => `<option>${k}</option>`).join("")
+        + (redKeep ? `<option value="__keep">そのまま: ${escapeHtml(redKeep)}</option>` : "");
+      sel.value = m ? m[1] : redKeep ? "__keep" : "";
+      setStars("fRedStar", m && m[2] ? m[2] : 3);
+      redStarShow();
+    }
+    const redStarShow = () => byId("fRedStarWrap").classList.toggle("hidden", !RED_KINDS.includes(byId("fRedKind").value));
+    byId("fRedKind").onchange = redStarShow;
+    function readRed() {
+      const k = byId("fRedKind").value;
+      return k === "__keep" ? redKeep : k ? `${k}★${byId("fRedStar").value}` : "";
+    }
+    // 相性データにない名前なら知らせる
+    function nameHint() {
+      const v = byId("fName").value.trim(), all = AFF.names.length ? AFF.names : Object.keys(DATA.relations || {});
+      byId("fNameHint").classList.toggle("hidden", !v || !all.length || all.includes(baseName(v)));
+    }
+    byId("fName").addEventListener("input", nameHint);
+
+    document.getElementById("btnCloseEdit").onclick = () => document.getElementById("editModal").classList.remove("open");
+    byId("btnAddFactor").onclick = () => openEdit(factorKind, -1);
+    byId("btnPasteFactor").onclick = () => openPaste(factorKind);
+
+    function saveEntry(next) {
+      const name = document.getElementById("fName").value.trim();
+      if (!name) return toast("ウマ娘名を入力してください");
+      const entry = {
+        name,
+        trainerId: document.getElementById("fTrainerId").value.trim(),
+        blueStat: document.getElementById("fBlueStat").value,
+        blueStar: Number(document.getElementById("fBlueStar").value || 3),
+        red: readRed(),
+        grand: [byId("fGrand1").value, byId("fGrand2").value].map(x => x.trim()).filter(Boolean).join(", "),
+        whites: parseWhites(document.getElementById("fWhite").value)
+      };
+      const { kind, index } = editContext;
+      if (index >= 0) state[kind][index] = entry;
+      else state[kind].unshift(entry);
+      saveState();
+      if (factorKind === kind) renderFactors(); else renderList(kind);
+      if (next) { openEdit(kind, -1); toast(`${name}を保存しました。続けて入力できます`); byId("fName").focus(); return; }
+      document.getElementById("editModal").classList.remove("open");
+      toast("保存しました");
+    }
+    byId("btnSaveEntry").onclick = () => saveEntry(false);
+    byId("btnSaveNext").onclick = () => saveEntry(true);
+
+    document.getElementById("btnDeleteEntry").onclick = () => {
+      const { kind, index } = editContext;
+      if (index < 0) return;
+      const removed = state[kind].splice(index, 1)[0];
+      saveState();
+      renderFactors();
+      document.getElementById("editModal").classList.remove("open");
+      toast(`${removed.name}を削除しました`, () => { state[kind].splice(index, 0, removed); saveState(); renderFactors(); });
+    };
+
+    // 一括貼付
+    window.openPaste = function(kind) {
+      pasteKind = kind;
+      document.getElementById("pasteModalTitle").textContent =
+        (kind === "friends" ? "フレンドの因子" : "自分の因子") + "を文章から登録";
+      document.getElementById("pasteInput").value = "";
+      document.getElementById("pasteModal").classList.add("open");
+    };
+    document.getElementById("btnClosePaste").onclick = () => document.getElementById("pasteModal").classList.remove("open");
+
+    document.getElementById("btnRunPaste").onclick = () => {
+      const raw = document.getElementById("pasteInput").value.trim();
+      if (!raw) return toast("テキストを貼り付けてください");
+      const idMatch = raw.match(/(?:ID[:：]?\s*)?(\d{7,12})/i);
+      const statMatch = raw.match(/(スピード|スタミナ|パワー|根性|賢さ)/);
+      const starMatch = raw.match(/青\s*[★*]?([1-3]|9)|★\s*([1-3])/);
+      const distMatch = raw.match(/(短距離|マイル|中距離|長距離|ダート)\s*[★*]?([1-3])?/);
+      const tokens = raw.replace(/ID[:：]?\s*\d{7,12}/gi, " ").split(/[\s,、/／\n]+/).filter(Boolean);
+      const name = tokens.find(t => !/^(青|赤|白|★|ID|\d+)/i.test(t) && !/(スピード|スタミナ|パワー|根性|賢さ|短距離|マイル|中距離|長距離|ダート)/.test(t)) || "登録ウマ娘";
+
+      let blueStar = 3;
+      if (starMatch) {
+        const v = Number(starMatch[1] || starMatch[2] || 3);
+        blueStar = v === 9 ? 3 : Math.min(3, Math.max(1, v));
+      }
+
+      const whites = tokens.filter(t => t !== name && !/(スピード|スタミナ|パワー|根性|賢さ|短距離|マイル|中距離|長距離|ダート|青|赤|★)/.test(t));
+
+      state[pasteKind].unshift({
+        name,
+        trainerId: idMatch ? idMatch[1] : "",
+        blueStat: statMatch ? statMatch[1] : "スピード",
+        blueStar,
+        red: distMatch ? (distMatch[2] ? `${distMatch[1]}★${distMatch[2]}` : distMatch[1]) : "",
+        grand: "",
+        whites: whites.slice(0, 8)
+      });
+      saveState();
+      factorKind = pasteKind;
+      renderFactors();
+      document.getElementById("pasteModal").classList.remove("open");
+      toast("読み取って追加しました。違うところは「編集」で直せます");
+    };
+
+    // データ管理
+    const dataModal = document.getElementById("dataModal");
+    document.getElementById("btnOpenData").onclick = () => {
+      document.getElementById("jsonBox").value = JSON.stringify(state, null, 2);
+      dataModal.classList.add("open");
+    };
+    document.getElementById("btnCloseData").onclick = () => dataModal.classList.remove("open");
+
+    document.getElementById("btnCopyJson").onclick = () => {
+      copyText(document.getElementById("jsonBox").value, "JSONをコピーしました");
+    };
+
+    document.getElementById("btnDownloadJson").onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "uma_factor_planner_backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("JSONファイルを保存しました");
+    };
+
+    // 今の登録を残したまま、mine / friends を足す（配列だけなら自分の因子として足す）
+    document.getElementById("btnAddJson").onclick = () => {
+      let parsed;
+      try { parsed = JSON.parse(document.getElementById("jsonBox").value); }
+      catch { return toast("JSONの形式が正しくありません"); }
+      const src = Array.isArray(parsed) ? { mine: parsed } : (parsed || {});
+      const added = { mine: 0, friends: 0 };
+      ["mine", "friends"].forEach(k => {
+        if (!Array.isArray(src[k])) return;
+        const seen = new Set(state[k].map(x => JSON.stringify(x)));
+        src[k].filter(x => x && typeof x === "object" && String(x.name || "").trim()).forEach(x => {
+          const e = {
+            name: String(x.name).trim(),
+            trainerId: String(x.trainerId || ""),
+            blueStat: x.blueStat || "スピード",
+            blueStar: Math.min(3, Math.max(1, Number(x.blueStar) || 3)),
+            red: String(x.red || ""),
+            grand: String(x.grand || ""),
+            whites: Array.isArray(x.whites) ? x.whites.map(String) : parseWhites(x.whites)
+          };
+          const key = JSON.stringify(e);
+          if (seen.has(key)) return;
+          seen.add(key);
+          state[k].push(e);
+          added[k]++;
+        });
+      });
+      // サポカの持ってる/持ってない（data.json のカードidで指定）
+      const ids = k => Array.isArray(src[k]) ? src[k].map(String).filter(id => DATA.cards.some(c => c.id === id)) : [];
+      const own = ids("cardsOwned"), notOwn = ids("cardsNotOwned");
+      notOwn.filter(id => !own.includes(id)).forEach(id => setCardOwned(id, false));
+      own.forEach(id => setCardOwned(id, true));
+      const lim = src.cardLimit && typeof src.cardLimit === "object" ? Object.entries(src.cardLimit).filter(([id, n]) => DATA.cards.some(c => c.id === id) && Number.isInteger(n) && n >= 0 && n <= 4) : [];
+      if (lim.length) state.sup.lb = { ...state.sup.lb, ...Object.fromEntries(lim) };
+      if (!added.mine && !added.friends && !own.length && !notOwn.length) return toast("追加できるデータがありませんでした（登録済みの因子は飛ばします）");
+      saveState();
+      renderFactors();
+      renderOwn();
+      renderPlan();
+      document.getElementById("jsonBox").value = JSON.stringify(state, null, 2);
+      const msg = [];
+      if (added.mine || added.friends) msg.push(`自分の因子 ${added.mine}人・フレンドの因子 ${added.friends}人`);
+      if (own.length || notOwn.length) msg.push(`サポカ 持ってる${own.length}枚・持ってない${notOwn.length}枚`);
+      toast(`取り込みました（${msg.join("、")}）`);
+    };
+
+    document.getElementById("btnImportJson").onclick = () => {
+      if (!confirm("今の登録をすべて、貼り付けたJSONの内容に置き換えます。よろしいですか？")) return;
+      try {
+        const parsed = JSON.parse(document.getElementById("jsonBox").value);
+        state = {
+          friends: Array.isArray(parsed.friends) ? parsed.friends : [],
+          mine: Array.isArray(parsed.mine) ? parsed.mine : [],
+          prefs: { ...defaultState().prefs, ...(parsed.prefs || {}) },
+          sup: normSup(parsed.sup)
+        };
+        saveState();
+        applyPrefsToInputs();
+        renderFactors();
+        renderOwn();
+        renderPlan();
+        toast("復元しました");
+      } catch {
+        toast("JSONの形式が正しくありません");
+      }
+    };
+
+    document.getElementById("btnWipeAll").onclick = () => {
+      if (!confirm("登録したフレンド・手持ちデータをすべて消去しますか？")) return;
+      state = defaultState();
+      saveState();
+      applyPrefsToInputs();
+      renderFactors();
+      renderOwn();
+      renderPlan();
+      document.getElementById("jsonBox").value = JSON.stringify(state, null, 2);
+      toast("全データを消去しました");
+    };
+
+    function applyPrefsToInputs() {
+      document.getElementById("targetUma").value = state.prefs.targetUma || "";
+      document.getElementById("targetDist").value = state.prefs.targetDist || "中距離";
+      document.getElementById("targetBlue").value = state.prefs.targetBlue || "スピード";
+      document.getElementById("targetWhite").value = state.prefs.targetWhite || "";
+    }
+
+    // ===== 相性表 =====
+    const TYPES = ["スピード", "スタミナ", "パワー", "根性", "賢さ", "友人"];
+    const DISTS = ["短距離", "マイル", "中距離", "長距離", "ダート"];
+    const DEF_SHORT = ["スピード", "スピード", "パワー", "根性", "賢さ", "友人"];
+    const DEF_LONG = ["スピード", "スピード", "スタミナ", "パワー", "賢さ", "友人"];
+
+    // 「オグリキャップ（クリスマス）」のような登録名も本名にそろえる
+    function baseName(s) {
+      s = String(s || "").trim();
+      const all = AFF.names.length ? AFF.names : Object.keys(DATA.relations);
+      if (all.includes(s)) return s;
+      return all.filter(n => s.includes(n)).sort((a, b) => b.length - a.length)[0] || s;
+    }
+    // 相性データ: of[名前] = その子が入っている組の番号、pt[組の番号] = 点数
+    let AFF = { names: [], of: {}, pt: [] };
+    function readAffinity(d) {
+      const out = { names: [], of: {}, pt: [] };
+      if (!d || !Array.isArray(d.names) || !d.groups) return out;
+      out.names = d.names;
+      d.names.forEach(n => { out.of[n] = new Set(); });
+      Object.entries(d.groups).forEach(([p, list]) => list.split(" ").forEach(g => {
+        const id = out.pt.push(Number(p)) - 1;
+        for (let i = 0; i < g.length; i += 2) out.of[d.names[parseInt(g.slice(i, i + 2), 36)]]?.add(id);
+      }));
+      return out;
+    }
+    // 2人または3人に共通する組の点数を合計（同じウマ娘が重なると0点）
+    function aff(a, b, c) {
+      const A = AFF.of[a], B = AFF.of[b], C = c === undefined ? null : AFF.of[c];
+      if (!A || !B || a === b || (c !== undefined && (!C || c === a || c === b))) return 0;
+      let s = 0;
+      for (const g of B) if (A.has(g) && (!C || C.has(g))) s += AFF.pt[g];
+      return s;
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch("data.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error(res.status);
+        const d = await res.json();
+        if (!Array.isArray(d.scenarios) || !d.scenarios.length || !Array.isArray(d.cards) || !d.relations) throw new Error("format");
+        DATA = d;
+        AFF = readAffinity(d.affinity);
+        // 相性表にいても、育成ウマ娘としてまだ出ていないキャラは候補に出さない
+        if (outs().length) { const has = new Set(outs().map(o => o.name)); AFF.names = AFF.names.filter(n => has.has(n)); }
+        dataStatus = "ok";
+        byId("umaNames").innerHTML = (AFF.names.length ? [...AFF.names] : Object.keys(d.relations)).sort((a, b) => a.localeCompare(b, "ja"))
+          .map(n => `<option value="${escapeHtml(n)}"></option>`).join("");
+        syncOutfits();
+        const newest = d.scenarios[0];
+        if (state.sup.latest !== newest.id) {
+          if (state.sup.latest) toast(`新シナリオ「${newest.name}」に対応しました`);
+          state.sup.latest = newest.id;
+          state.sup.scenario = newest.id;
+        }
+      } catch {
+        dataStatus = "error";
+      }
+      renderPlan();
+      renderOwn();
+      nameHint();
+    }
+    const dataMsg = () => dataStatus === "loading" ? "データを読み込んでいます…"
+      : "data.jsonを読み込めませんでした。index.htmlと同じ場所に置かれているか、内容が正しいか確認してください。";
+
+    // ===== 父母からの育成プラン =====
+    let planBack = [], lastPlan = null, mainPlan = null;
+    const rankOf = n => n >= 151 ? "◎" : n >= 51 ? "○" : "△";
+    const ptTag = (label, n, ok) => `<span class="tag${ok ? " ok" : ""}">${label} ${n}点</span>`;
+
+    // 祖父母の候補を、本人・親・祖父母の3人の相性が高い順に並べる（同点なら親との相性）
+    function parentSources(T, p, pool) {
+      const g = pool.filter(n => n !== p).map(n => ({ n, s: aff(T, p, n), q: aff(p, n) }))
+        .sort((x, y) => y.s - x.s || y.q - x.q);
+      return { g: g.slice(0, 2), others: g.slice(2, 7), s: g[0].s + g[1].s };
+    }
+
+    function renderIdeal() {
+      const out = byId("idealResults");
+      lastPlan = null;
+      renderG1(null);
+      if (dataStatus !== "ok") { out.innerHTML = `<div class="muted">${dataMsg()}</div>`; return; }
+      if (!AFF.names.length) { out.innerHTML = `<div class="muted">相性の点数データがまだ届いていません。data.jsonを新しいものに貼り替えて、数分後に再読み込みしてください。</div>`; return; }
+      const T = planUma();
+      if (!AFF.of[T]) {
+        out.innerHTML = `<div class="muted">${T ? "このウマ娘は相性データに未収録です。" : "育てるウマ娘を選ぶと、父・母と、その父母を誰から育てるかが出ます。"}</div>`;
+        return;
+      }
+      const no = state.sup.noUma;
+      const pool = AFF.names.filter(n => n !== T && !no.includes(n));
+      if (pool.length < 4) {
+        out.innerHTML = `<div class="muted">候補が足りません。「持ってる」タブで、持っているウマ娘にチェックを付けてください。</div>`;
+        return;
+      }
+      let [f, m] = state.sup.parents || [];
+      if (!pool.includes(f)) f = "";
+      if (!pool.includes(m) || m === f) m = "";
+      const src = {}, one = {};
+      pool.forEach(p => { src[p] = parentSources(T, p, pool); one[p] = aff(T, p); });
+      const res = [];
+      (f ? [f] : pool).forEach(a => (m ? [m] : pool).forEach(b => {
+        if (a === b || (!f && !m && a > b)) return;
+        res.push({ a, b, s: one[a] + one[b] + aff(a, b) + src[a].s + src[b].s });
+      }));
+      res.sort((x, y) => y.s - x.s);
+      const { a, b, s: base } = res[0], E = escapeHtml;
+      const plan = { a, b, ag: src[a].g.map(g => g.n), bg: src[b].g.map(g => g.n) };
+      lastPlan = plan;
+      const wins = g1Count(plan);
+      const total = base + wins * 3, need = 151 - total;
+      const names = [...pool].sort((x, y) => x.localeCompare(y, "ja"));
+      const pick = (i, cur, ng) => `<label>${i ? "母" : "父"}を指定<select id="plan${i}" data-parent="${i}"><option value="">おまかせ</option>${names.filter(n => n !== ng).map(n => `<option value="${E(n)}"${n === cur ? " selected" : ""}>${E(n)}</option>`).join("")}</select></label>`;
+      const have = p => state.mine.some(x => baseName(x.name) === p) ? `<span class="tag blue">手持ちにあり</span>` : "";
+      const noBtn = n => `<button class="btn-secondary btn-sm" data-no="${E(n)}" aria-label="${E(n)}を持ってない">持ってない</button>`;
+      const side = (p, who) => `
+        <div class="list-item">
+          <div class="list-top"><div><span class="muted">${who}</span> <strong style="font-size:17px;">${E(p)}</strong></div>${noBtn(p)}</div>
+          <div class="tag-row">${ptTag("本人と", one[p], true)}${have(p)}</div>
+          <div class="muted">${who}を育てるときの継承元（${E(T)}の祖父母）</div>
+          <div class="plan-gp">${src[p].g.map(g => `<div><strong>${E(g.n)}</strong><div class="tag-row">${ptTag("相性", g.s, true)}</div>${noBtn(g.n)}</div>`).join("")}</div>
+          <div class="muted">代わりの候補: ${src[p].others.map(g => `${E(g.n)} ${g.s}点`).join("、")}</div>
+        </div>`;
+      const step = (n, p, g, who) => `
+        <div class="plan-step"><span class="rank-badge">${n}</span><div><strong>${who}の${E(p)}を育てる</strong><div class="muted">継承: ${E(g[0].n)} × ${E(g[1].n)}</div>
+        <button class="btn-secondary btn-sm" data-drill="${E(p)}" data-f="${E(g[0].n)}" data-m="${E(g[1].n)}">さらに上の代を見る</button></div></div>`;
+      out.innerHTML = `
+        ${state.sup.drill ? `<button class="btn-secondary btn-sm" data-back style="margin-bottom:10px;">← ${E(planBack.length ? planBack[planBack.length - 1].uma : baseName(cur().uma))}に戻る</button>` : ""}
+        <div class="grid-2" style="margin-bottom:12px;">${pick(0, f, m)}${pick(1, m, f)}</div>
+        <div class="aff-box">
+          <div><strong>${E(T)}</strong><div class="muted">相性の合計</div></div>
+          <div class="aff-num" id="affTotal">${rankOf(total)} ${total}<small>点</small></div>
+        </div>
+        <div class="tag-row" style="margin-bottom:10px;">${ptTag("父と母", aff(a, b), false)}${ptTag("ウマ娘どうし", base, false)}${wins ? ptTag("共通G1", wins * 3, false) : ""}</div>
+        <div class="muted" style="margin-bottom:12px;">${need > 0 ? `◎まであと${need}点。共通のG1勝利があと${Math.ceil(need / 3)}つで届きます。` : "◎の基準（151点）に届いています。"} <button class="btn-secondary btn-sm" data-g1>共通G1を選ぶ</button></div>
+        <div style="display:flex;flex-direction:column;gap:10px;">${side(a, "父")}${side(b, "母")}</div>
+        <div class="card-title" style="margin:18px 0 4px;">育てる順番</div>
+        ${step(1, a, src[a].g, "父")}${step(2, b, src[b].g, "母")}
+        <div class="plan-step"><span class="rank-badge">3</span><div><strong>本人の${E(T)}を育てる</strong><div class="muted">継承: ${E(a)} × ${E(b)}</div></div></div>
+        ${res.length > 1 ? `<div class="card-title" style="margin:18px 0 8px;">ほかの父母</div><div class="empty-actions" style="justify-content:flex-start;margin:0;">${res.slice(1, 6).map(r => `<button class="btn-secondary btn-sm" data-f="${E(r.a)}" data-m="${E(r.b)}" data-pair>${E(r.a)} × ${E(r.b)} ${rankOf(r.s)}${r.s}点</button>`).join("")}</div>` : ""}
+        <p class="muted" style="margin:14px 0 0;">「持ってない」を押すと、そのウマ娘のチェックを「持ってる」タブで外して選び直します。△は50点まで、○は51〜150点、◎は151点からです。有志が公開しているゲームデータをもとにした非公式の計算なので、最後は継承画面で確認してください。</p>`;
+      if (!state.sup.drill) mainPlan = { ...plan, uma: T, s: total, key: no.join() };
+      renderG1(plan, base);
+    }
+
+    // ===== 共通G1の計算 =====
+    // [レース名, 時期, ダートなら1]
+    const G1 = [
+      ["朝日杯FS", "ジュニア 12月前半"], ["阪神JF", "ジュニア 12月前半"], ["ホープフルS", "ジュニア 12月後半"], ["全日本ジュニア優駿", "ジュニア 12月後半", 1],
+      ["桜花賞", "クラシック 4月前半"], ["皐月賞", "クラシック 4月前半"], ["NHKマイルC", "クラシック 5月前半"], ["オークス", "クラシック 5月後半"], ["日本ダービー", "クラシック 5月後半"], ["JDダービー", "クラシック 7月前半", 1], ["秋華賞", "クラシック 10月後半"], ["菊花賞", "クラシック 10月後半"],
+      ["安田記念", "クラシック・シニア 6月前半"], ["宝塚記念", "クラシック・シニア 6月後半"], ["スプリンターズS", "クラシック・シニア 9月後半"], ["マイルCS南部杯", "クラシック・シニア 10月前半", 1], ["天皇賞（秋）", "クラシック・シニア 10月後半"], ["エリザベス女王杯", "クラシック・シニア 11月前半"], ["JBCクラシック", "クラシック・シニア 11月前半", 1], ["JBCスプリント", "クラシック・シニア 11月前半", 1], ["JBCLクラシック", "クラシック・シニア 11月前半", 1], ["マイルCS", "クラシック・シニア 11月後半"], ["ジャパンC", "クラシック・シニア 11月後半"], ["チャンピオンズC", "クラシック・シニア 12月前半", 1], ["有馬記念", "クラシック・シニア 12月後半"], ["東京大賞典", "クラシック・シニア 12月後半", 1],
+      ["川崎記念", "シニア 2月前半", 1], ["フェブラリーS", "シニア 2月後半", 1], ["大阪杯", "シニア 3月後半"], ["高松宮記念", "シニア 3月後半"], ["天皇賞（春）", "シニア 4月後半"], ["ヴィクトリアマイル", "シニア 5月前半"], ["かしわ記念", "シニア 5月前半", 1], ["帝王賞", "シニア 6月後半", 1],
+      ["凱旋門賞", "対応シナリオのみ"]
+    ];
+    const G1_ROLE = ["父", "父の祖1", "父の祖2", "母", "母の祖1", "母の祖2"];
+    const G1_LINK = [[0, 3], [0, 1], [0, 2], [3, 4], [3, 5]];
+    let g1Open = false;
+
+    // 勝ったG1は「誰の親か」までを区別して1人ずつ覚える
+    const g1Keys = l => [`p|${l.a}`, `g|${l.a}|${l.ag[0]}`, `g|${l.a}|${l.ag[1]}`, `p|${l.b}`, `g|${l.b}|${l.bg[0]}`, `g|${l.b}|${l.bg[1]}`];
+    const hasWin = (k, r) => (state.sup.wins[k] || []).includes(r);
+    const g1Shared = (keys, r) => G1_LINK.filter(([x, y]) => hasWin(keys[x], r) && hasWin(keys[y], r)).length;
+    const g1Extra = () => Math.max(0, Math.min(99, Math.floor(Number(state.sup.g1) || 0)));
+    const g1Count = l => { const k = g1Keys(l); return G1.reduce((t, [r]) => t + g1Shared(k, r), 0) + g1Extra(); };
+
+    function renderG1(l, base) {
+      const card = byId("g1Card");
+      card.classList.toggle("hidden", !l);
+      if (!l) return;
+      const keys = g1Keys(l), who = [l.a, ...l.ag, l.b, ...l.bg], n = g1Count(l), total = base + n * 3, need = 151 - total, E = escapeHtml;
+      const dirt = state.sup.g1surf === "ダート", list = G1.filter(r => !!r[2] === dirt);
+      const tips = [];
+      list.forEach(([r]) => keys.forEach((k, i) => {
+        if (hasWin(k, r)) return;
+        const c = G1_LINK.filter(([x, y]) => (x === i && hasWin(keys[y], r)) || (y === i && hasWin(keys[x], r))).length;
+        if (c) tips.push({ r, i, c });
+      }));
+      tips.sort((x, y) => y.c - x.c);
+      byId("g1Body").innerHTML = `
+        <div class="aff-box"><div><strong>共通G1 ${n}個</strong><div class="muted">＋${n * 3}点（1個3点）</div></div><div class="aff-num" id="g1Total">${rankOf(total)} ${total}<small>点</small></div></div>
+        <div class="muted" style="margin-bottom:10px;">${need > 0 ? `◎まであと${need}点。共通のG1があと${Math.ceil(need / 3)}個で届きます。` : "◎の基準（151点）に届いています。"}</div>
+        ${tips.length ? `<div class="muted">次に勝たせると伸びるレース（押すと追加）</div><div class="empty-actions" style="justify-content:flex-start;margin:6px 0 12px;">${tips.slice(0, 4).map(t => `<button class="btn-secondary btn-sm" data-win="${t.i}" data-race="${E(t.r)}">${G1_ROLE[t.i]} ${E(who[t.i])}に${E(t.r)} ＋${t.c * 3}点</button>`).join("")}</div>` : ""}
+        <details id="g1Box"${g1Open ? " open" : ""}><summary>勝ったG1を選ぶ</summary>
+          <div class="muted" style="margin:8px 0;">${who.map((w, i) => `${G1_ROLE[i]}: ${E(w)}`).join("<br>")}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            ${["芝", "ダート"].map(x => `<button class="${(x === "ダート") === dirt ? "btn-primary" : "btn-secondary"} btn-sm" data-surf="${x}" aria-pressed="${(x === "ダート") === dirt}">${x}</button>`).join("")}
+            <button class="btn-danger btn-sm" data-winclear>この6人の選択を消す</button></div>
+          ${list.map(([r, t]) => { const c = g1Shared(keys, r); return `<div class="g1-row"><div class="list-top"><div><strong>${E(r)}</strong> <span class="muted">${t}</span></div><span class="tag${c ? " ok" : ""}">＋${c * 3}点</span></div>
+            <div class="g1-cells">${keys.map((k, i) => `<button data-win="${i}" data-race="${E(r)}" aria-pressed="${hasWin(k, r)}" aria-label="${G1_ROLE[i]} ${E(who[i])} ${E(r)}">${["父", "祖1", "祖2", "母", "祖1", "祖2"][i]}</button>`).join("")}<button data-winall data-race="${E(r)}">全員</button></div></div>`; }).join("")}
+        </details>
+        <label style="margin-top:12px;">ほかに足す共通G1の数（自分で数えた分）<input type="number" id="planG1" inputmode="numeric" min="0" max="99" value="${g1Extra()}" /></label>
+        <p class="muted" style="margin:10px 0 0;">父と母、父とその祖父母、母とその祖父母が同じG1を勝っていると足されます。同じ時期のレースは、1回の育成で両方には出られません。</p>`;
+    }
+
+    function g1Refresh(sel) {
+      const y = scrollY;
+      saveState();
+      renderPlan();
+      scrollTo(0, y);
+      if (sel) document.querySelector(sel)?.focus({ preventScroll: true });
+    }
+    byId("g1Body").addEventListener("toggle", e => { if (e.target.id === "g1Box") g1Open = e.target.open; }, true);
+    byId("g1Body").addEventListener("change", e => {
+      if (e.target.id !== "planG1") return;
+      state.sup.g1 = Math.max(0, Math.min(99, Math.floor(Number(e.target.value) || 0)));
+      g1Refresh();
+    });
+    byId("g1Body").addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b || !lastPlan) return;
+      const keys = g1Keys(lastPlan), w = state.sup.wins, r = b.dataset.race;
+      const set = (k, on) => {
+        const now = (w[k] || []).filter(x => x !== r);
+        if (on) now.push(r);
+        if (now.length) w[k] = now; else delete w[k];
+      };
+      let sel = "";
+      if (b.dataset.surf) { state.sup.g1surf = b.dataset.surf; sel = `[data-surf="${b.dataset.surf}"]`; }
+      else if (b.dataset.winclear !== undefined) keys.forEach(k => delete w[k]);
+      else if (b.dataset.winall !== undefined) { const on = !keys.every(k => hasWin(k, r)); keys.forEach(k => set(k, on)); sel = `[data-winall][data-race="${r}"]`; }
+      else if (b.dataset.win) { const k = keys[b.dataset.win]; set(k, !hasWin(k, r)); sel = `.g1-cells [data-win="${b.dataset.win}"][data-race="${r}"]`; }
+      g1Refresh(sel);
+    });
+
+    // 配合の画面に出しているウマ娘。「さらに上の代」を見ているときだけ、育てるウマ娘と違う
+    const planUma = () => baseName(state.sup.drill || cur().uma);
+    function resetPlan() { planBack = []; state.sup.drill = ""; state.sup.parents = ["", ""]; }
+    function setPlan(uma, f, m) {
+      state.sup.drill = uma === baseName(cur().uma) ? "" : uma;
+      state.sup.parents = [f, m];
+      saveState();
+      renderPlan();
+      byId("idealCard").scrollIntoView({ block: "start" });
+    }
+    byId("idealResults").addEventListener("change", e => {
+      const i = e.target.dataset.parent;
+      if (i === undefined) return;
+      const p = [byId("plan0").value, byId("plan1").value];
+      state.sup.parents = p;
+      saveState();
+      renderPlan();
+    });
+    byId("idealResults").addEventListener("click", e => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.g1 !== undefined) {
+        g1Open = true;
+        byId("g1Box").open = true;
+        byId("g1Card").scrollIntoView({ block: "start" });
+      } else if (b.dataset.no || b.dataset.own || b.dataset.ownall !== undefined) {
+        const s = state.sup;
+        if (b.dataset.no) {
+          // 祖父母を外したときは、表示中の父母をそのまま残す
+          if (b.closest(".plan-gp")) s.parents = [...byId("idealResults").querySelectorAll("[data-drill]")].map(d => d.dataset.drill);
+          const before = { no: [...s.noUma], parents: [...s.parents] };
+          s.noUma.push(b.dataset.no);
+          s.parents = s.parents.map(x => x === b.dataset.no ? "" : x);
+          toast(`${b.dataset.no}のチェックを外して選び直しました`, () => { s.noUma = before.no; s.parents = before.parents; saveState(); renderPlan(); renderOwn(); });
+        } else s.noUma = b.dataset.own ? s.noUma.filter(n => n !== b.dataset.own) : [];
+        saveState();
+        renderPlan();
+        renderOwn();
+      } else if (b.dataset.back !== undefined) {
+        const p = planBack.pop() || { uma: baseName(cur().uma), parents: ["", ""] };
+        setPlan(p.uma, p.parents[0], p.parents[1]);
+      } else if (b.dataset.drill) {
+        planBack.push({ uma: planUma(), parents: [...(state.sup.parents || ["", ""])] });
+        setPlan(b.dataset.drill, b.dataset.f, b.dataset.m);
+      } else if (b.dataset.pair !== undefined) {
+        setPlan(planUma(), b.dataset.f, b.dataset.m);
+      }
+    });
+    // ===== イベント =====
+    const FREE = "自由", KINDS = ["チャンミ", "ヒーローズ", "マスターズ", FREE];
+    const planCache = {};
+    // いちばん相性の高い父母と祖父母（イベント一覧用）
+    function bestPlan(T) {
+      const no = state.sup.noUma, key = `${T}/${no.join()}`;
+      if (planCache[key]) return planCache[key];
+      const pool = AFF.names.filter(n => n !== T && !no.includes(n));
+      if (!AFF.of[T] || pool.length < 4) return null;
+      const src = {}, one = {};
+      pool.forEach(p => { src[p] = parentSources(T, p, pool); one[p] = aff(T, p) + src[p].s; });
+      const top = [...pool].sort((x, y) => one[y] - one[x]);
+      let best = null;
+      top.forEach((a, i) => top.slice(i + 1).forEach(b => {
+        const s = one[a] + one[b] + aff(a, b);
+        if (!best || s > best.s) best = { a, b, s, ag: src[a].g.map(g => g.n), bg: src[b].g.map(g => g.n) };
+      }));
+      return planCache[key] = best;
+    }
+    // 登録した殿堂入り（自分）とフレンドから、イベントに合う親2人を選ぶ（フレンドは1人まで）
+    // 点数：赤因子がイベントの距離・バ場に合う（★×10）、脚質に合う（★×6）、青がスピード（★×12）、相性（3代の合計÷3）
+    const redOf = r => { const m = String(r || "").match(/(短距離|マイル|中距離|長距離|ダート|芝|逃げ|先行|差し|追込)\s*[★*]?\s*([1-3])?/); return m ? { k: m[1], n: Number(m[2] || 1) } : null; };
+    function regPlan(T, reds, styles) {
+      const all = [...state.mine.map(x => ({ x, fr: false })), ...state.friends.map(x => ({ x, fr: true }))];
+      const one = ({ x }) => {
+        const r = redOf(x.red), star = Number(x.blueStar || 1), why = [];
+        let s = x.blueStat === "スピード" ? star * 12 : star * 3;
+        if (r && reds.includes(r.k)) { s += r.n * 10; why.push(`赤${r.k}★${r.n}`); }
+        else if (r && styles.includes(r.k)) { s += r.n * 6; why.push(`赤${r.k}★${r.n}`); }
+        return { s, why, fit: why.length > 0 };
+      };
+      let best = null;
+      all.forEach((a, i) => all.slice(i + 1).forEach(b => {
+        if (a.fr && b.fr) return;
+        const A = baseName(a.x.name), B = baseName(b.x.name);
+        if (!A || !B || A === T || B === T || A === B) return;
+        const oa = one(a), ob = one(b);
+        let pt = null;
+        if (AFF.of[T] && AFF.of[A] && AFF.of[B]) {
+          pt = aff(T, A) + aff(T, B) + aff(A, B);
+          [[a.x, A], [b.x, B]].forEach(([p, P]) => parseWhites(p.grand).slice(0, 2).map(baseName).forEach(g => { pt += aff(T, P, g); }));
+        }
+        const s = oa.s + ob.s + (pt === null ? 0 : Math.round(pt / 3));
+        if (!best || s > best.s) best = { s, pt, fit: oa.fit || ob.fit, p: [{ ...a, why: oa.why }, { ...b, why: ob.why }] };
+      }));
+      return best;
+    }
+    // ===== イベントのサポカ編成（手持ち5枚＋フレンド枠1枚） =====
+    const LB_NAME = ["無凸", "1凸", "2凸", "3凸", "完凸"];
+    const LB_RATE = [0.62, 0.7, 0.8, 0.9, 1];
+    const lbOptions = v => `<option value=""${v === null ? " selected" : ""}>凸 未登録</option>` + LB_NAME.map((n, i) => `<option value="${i}"${v === i ? " selected" : ""}>${n}</option>`).join("");
+    const isGroupType = t => t === "友人" || t === "グループ";
+    // 強さの目安＝イベント・脚質ごとの攻略サイトの掲載順（1番目100、以下4ずつ下げる）× 凸数。凸が未登録なら完凸として計算
+    function evRate(e, scn, style, c, score) {
+      // 評価用: 作戦や距離は見ずに、練習でどれだけ伸びるかで比べる
+      if (score) return (DATA.evalCards || {})[c.id] || { S: 70, A: 62 }[tierOf(scn, c.id)] || 45;
+      const i = (e.cards?.[style]?.[c.type] || []).indexOf(c.id);
+      return i >= 0 ? Math.max(60, 100 - i * 4) : { S: 78, A: 66 }[tierOf(scn, c.id)] || ((scn.prefer || []).includes(c.id) ? 60 : 40);
+    }
+    const isScore = () => state.sup.goal === "score";
+    const goalSeg = () => `<div class="seg" role="group" aria-label="編成の目的" style="margin:8px 0;">${[["battle", "対戦用"], ["score", "評価用"]].map(([v, t]) => `<button data-goal="${v}" aria-pressed="${state.sup.goal === v}">${t}</button>`).join("")}</div>`;
+    const friendKey = e => isScore() ? "score" : e.id;
+    function eventDeck(e, uma, style) {
+      const score = isScore();
+      const scn = curScenario(), T = baseName(uma), req = scn.required || [], dists = e.dists || [e.dist];
+      const cards = [...DATA.cards, ...(scn.cards || [])], find = id => cards.find(c => c.id === id);
+      const newest = scn.id === DATA.scenarios[0]?.id;
+      const types = (newest && e.types) || scn.templates?.[e.dist] || (["中距離", "長距離"].includes(e.dist) ? DEF_LONG : DEF_SHORT);
+      const slots = types.map(type => ({ type }));
+      const rate = c => evRate(e, scn, style, c, score);
+      const val = c => rate(c) * LB_RATE[lbOf(c.id) ?? 4];
+      const listed = c => (e.cards?.[style]?.[c.type] || []).includes(c.id);
+      const fits = c => c && !(T && baseName(c.name) === T) && (!isGroupType(c.type) || req.includes(c.id) || (scn.friends || []).includes(c.id))
+        && (score || listed(c) || ((!c.style || c.style === style) && (!c.dist || dists.includes(c.dist))));
+      const typeOk = (s, c) => s.type === "自由" ? !isGroupType(c.type) : c.type === s.type;
+      const inUse = (c, except) => slots.some(s => s !== except && s.card && s.card.name === c.name);
+      let friend = null;
+      req.map(find).filter(Boolean).forEach(c => {
+        const s = slots.find(x => !x.card && x.type === c.type) || [...slots].reverse().find(x => !x.card);
+        if (!s || (cardMissing(c.id) && friend)) return;
+        s.card = c; s.must = true; s.type = c.type;
+        if (cardMissing(c.id)) { s.rent = true; friend = s; }
+      });
+      const own = cards.filter(c => !cardMissing(c.id) && fits(c)).sort((x, y) => val(y) - val(x));
+      own.forEach(c => { const s = slots.find(x => !x.card && typeOk(x, c)); if (s && !inUse(c)) s.card = c; });
+      // フレンド枠: 一番弱い枠（空き枠があればそこ）を、評価の高い完凸カードに入れ替える
+      const value = s => s.card ? val(s.card) : 0;
+      const weak = slots.filter(s => !s.must).sort((x, y) => value(x) - value(y));
+      const cand = s => cards.filter(c => typeOk(s, c) && !isGroupType(c.type) && fits(c) && rate(c) >= 60 && !inUse(c, s) && rate(c) > value(s)).sort((x, y) => rate(y) - rate(x));
+      const mustRent = !!friend;
+      let list = [];
+      if (!friend) {
+        const want = find(state.sup.evFriend[friendKey(e)]);
+        let s = null, pick = null;
+        if (want && fits(want) && !isGroupType(want.type)) {
+          s = weak.find(x => typeOk(x, want) && !inUse(want, x));
+          if (s) pick = want;
+        }
+        if (!s) { s = weak.find(x => cand(x).length); pick = s && cand(s)[0]; }
+        if (s) {
+          list = cand(s);
+          s.out = s.card || null;
+          s.card = pick; s.rent = true; friend = s;
+        }
+      }
+      // まだ空いている枠は、ほかのタイプの手持ちで埋める
+      slots.forEach(s => {
+        if (s.card) return;
+        const c = own.find(x => !isGroupType(x.type) && !inUse(x));
+        if (c) { s.card = c; s.sub = true; }
+      });
+      // 選べるカード: どの枠に入れても使えるもの
+      const all = cards.filter(c => fits(c) && !isGroupType(c.type) && rate(c) >= 60 && weak.some(s => typeOk(s, c)) && !slots.some(s => !s.rent && s.card && s.card.name === c.name && !(s.card.id === c.id && (lbOf(c.id) ?? 4) < 4))).sort((x, y) => rate(y) - rate(x));
+      return { slots, friend, list, all, scn, newest, mustRent, unknown: slots.some(s => s.card && !s.rent && !s.must && lbOf(s.card.id) === null) };
+    }
+    const cardText = c => `${c.name}${c.title ? `［${c.title}］` : ""}`;
+    function evDeckHtml(e, p, full) {
+      const E = escapeHtml, style = (p.style || [])[0] || state.sup.style, d = eventDeck(e, p.name, style);
+      if (!full) return `<div class="muted">サポカ（${isScore() ? "評価用" : "対戦用"}）</div><div class="tag-row">${d.slots.map(s => s.card
+        ? `<span class="tag${s.rent ? " red" : ""}">${s.rent ? "フレンド: " : ""}${E(s.card.name)}${!s.rent && lbOf(s.card.id) !== null ? ` ${LB_NAME[lbOf(s.card.id)]}` : ""}</span>`
+        : `<span class="tag red">${E(s.type)}枠が空き</span>`).join("")}</div>`;
+      const f = d.friend;
+      const why = !f ? "手持ちが十分そろっていて、借りて強くなる枠が見つかりませんでした。" : d.mustRent ? `${E(f.card.name)}はこのシナリオの必須カードなので、フレンド枠で借ります。`
+        : f.out ? `${state.sup.evFriend[friendKey(e)] === f.card.id ? `${E(f.type)}枠の` : "手持ちで一番弱い "}${E(cardText(f.out))}${lbOf(f.out.id) !== null ? `（${LB_NAME[lbOf(f.out.id)]}）` : ""} を外して、完凸の ${E(cardText(f.card))} を借ります。`
+        : `${E(f.type)}の手持ちが足りないので、完凸の ${E(cardText(f.card))} を借ります。`;
+      const alt = f && !d.mustRent ? d.list.filter(c => c.id !== f.card.id).slice(0, 3) : [];
+      return `${goalSeg()}
+        ${d.slots.map((s, i) => {
+          const [bg, fg] = GATE[i] || GATE[0], c = s.card, no = `<span class="deck-no" style="background:${bg};color:${fg}">${i + 1}</span>`;
+          if (!c) return `<div class="deck-row">${no}<div><strong>${E(s.type)}枠が空き</strong><div class="muted">「持ってる」タブで、持っているカードにチェックを付けてください。</div></div><span></span></div>`;
+          return `<div class="deck-row"${s.rent ? ' style="background:#fff5f5;"' : ""}>${no}<div><strong>${E(c.name)}</strong>${c.title ? `<div class="muted">${E(c.title)}</div>` : ""}<div class="tag-row"><span class="tag blue">${E(c.type)}</span>${s.rent ? `<span class="tag red">フレンド枠${d.mustRent ? "" : "・完凸"}</span>` : ""}${s.must ? `<span class="tag ok">必須</span>` : ""}${s.sub ? `<span class="tag">${E(s.type)}枠の代わり</span>` : ""}</div></div>
+            ${s.rent ? "<span></span>" : `<select class="lb" data-lb="${E(c.id)}" aria-label="${E(c.name)}の凸数">${lbOptions(lbOf(c.id))}</select>`}</div>`;
+        }).join("")}
+        <div class="guide"><b>フレンド枠</b>　${why}${alt.length ? `<br>見つからないとき: ${alt.map(c => E(cardText(c))).join("、")}` : ""}</div>
+        ${d.mustRent ? "" : `<label>フレンドから借りるカードを選ぶ<select data-friend="${E(friendKey(e))}"><option value="">おまかせ（一番弱い枠を強くする）</option>${TYPES.filter(t => !isGroupType(t)).map(t => { const l = d.all.filter(c => c.type === t); return l.length ? `<optgroup label="${t}">${l.map(c => `<option value="${E(c.id)}"${state.sup.evFriend[friendKey(e)] === c.id ? " selected" : ""}>${E(cardText(c))}</option>`).join("")}</optgroup>` : ""; }).join("")}</select></label>`}
+        ${d.unknown ? `<div class="hint">凸数が未登録のカードは完凸として比べています。右の欄で凸数を選ぶと、一番弱い枠が正しく決まります。</div>` : ""}
+        <div class="muted">${E(d.scn.name.replace(/（.*$/, ""))}シナリオ。カードの評価: ${E(isScore() ? DATA.evalSource || "" : e.cardSource || "")}。</div>
+        ${isScore() ? `<div class="guide"><b>評価を上げるコツ</b><ol><li>5つのステータスを上限近くまで伸ばす。距離に関係なく、スタミナも点になります。</li><li>余ったスキルPtは使い切る。出ない距離やコースのスキルも点になります。</li><li>継承した固有スキルは、本人の固有より点が低めです。</li></ol>この編成は点数用なので、対戦では必要な加速スキルが足りないことがあります。</div>` : ""}`;
+    }
+    // 日本時間の日付で開催状況を出す
+    const jstDay = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+    const dayGap = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+    function evState(e) {
+      const t = jstDay();
+      return t > e.end ? "終了" : t >= e.start ? `開催中・あと${dayGap(t, e.end)}日` : `あと${dayGap(t, e.start)}日で開始`;
+    }
+    const mdText = s => `${Number(s.slice(5, 7))}月${Number(s.slice(8, 10))}日`;
+    const pickKey = p => `${p.name}|${p.outfit || ""}`;
+
+    // いま選んでいる目的・イベント・ウマ娘・脚質・距離。配合もサポカもこれをもとに出す
+    function cur() {
+      const all = Array.isArray(DATA.events) ? DATA.events : [];
+      const kind = !all.length ? FREE : KINDS.includes(state.sup.evKind) ? state.sup.evKind : KINDS[0];
+      if (kind === FREE) {
+        const dist = state.prefs.targetDist || "中距離", style = state.sup.style;
+        return { kind, uma: (state.prefs.targetUma || "").trim(), style, styles: [style], dist, reds: [dist] };
+      }
+      const list = all.filter(e => e.kind === kind).sort((x, y) => (jstDay() > x.end) - (jstDay() > y.end));
+      const e = list.find(x => x.id === state.sup.ev) || list[0];
+      if (!e) return { kind, list, none: true, uma: "", style: state.sup.style, styles: [], dist: "中距離", reds: [] };
+      const own = evOwnPick(e), styles = own ? own.style : [state.sup.style];
+      return { kind, list, e, own, uma: own ? own.name : "", style: styles[0], styles, dist: e.dist, reds: [...new Set([e.dist === "ダート" ? "マイル" : e.dist, e.dirt ? "ダート" : "芝"])] };
+    }
+    function renderPlan() {
+      if (byId("tab-calc").classList.contains("hidden")) return;
+      const ok = dataStatus === "ok", c = cur();
+      ["mixCard", "supCard", "othersCard"].forEach(id => byId(id).classList.toggle("hidden", !ok || !!c.none || (id === "othersCard" && !c.e)));
+      // ウマ娘が変わったら父母の指定をリセット
+      if (ok) {
+        const u = baseName(c.uma);
+        if (state.sup.planFor !== u) {
+          if (state.sup.planFor !== null || u !== baseName(state.prefs.targetUma)) resetPlan();
+          state.sup.planFor = u;
+          saveState();
+        }
+      }
+      renderTarget(c, ok);
+      if (!ok || c.none) return;
+      renderIdeal();
+      renderMix(c);
+      renderTop5(c);
+      renderSupport(c);
+      if (c.e) renderOthers(c);
+    }
+    function renderTarget(c, ok) {
+      const E = escapeHtml, { e, own } = c, free = c.kind === FREE;
+      byId("planKinds").innerHTML = ok ? KINDS.map(k => `<button class="${k === c.kind ? "btn-primary" : "btn-secondary"}" data-kind="${k}" aria-pressed="${k === c.kind}">${k}</button>`).join("") : "";
+      ["evUmaWrap", "freeUmaWrap", "freeDistWrap", "scnWrap"].forEach(id => byId(id).classList.toggle("hidden", !ok || !!c.none || (id === "evUmaWrap" ? free : id === "scnWrap" ? false : !free)));
+      byId("supStyle").closest("label").classList.toggle("hidden", !ok || !!c.none);
+      if (!ok) { byId("evHead").innerHTML = `<div class="muted">${dataMsg()}</div>`; return; }
+      if (c.none) { byId("evHead").innerHTML = `<div class="muted">このイベントの情報はまだありません。「自由」なら、距離とウマ娘を自分で選べます。</div>`; return; }
+      byId("supStyle").value = c.style;
+      byId("supStyle").disabled = free && isScore();
+      byId("supScenario").innerHTML = allScenarios().map(s => `<option value="${E(s.id)}">${E(s.name)}</option>`).join("");
+      byId("supScenario").value = curScenario().id;
+      if (free) { byId("evHead").innerHTML = ""; return; }
+      const mine = e.picks.filter(p => !pickMissing(p)), chosen = own ? pickKey(own) : "";
+      const optText = p => `${p.name}${p.outfit ? `（${p.outfit}）` : ""}${p.style ? ` ${p.style.join("・")}` : ""}${p.star ? ` ${"★".repeat(p.star)}` : ""}`;
+      const others = ownNames().filter(n => !state.sup.noUma.includes(n) && !mine.some(p => baseName(p.name) === n));
+      byId("evHead").innerHTML = `
+        <label style="margin-bottom:12px;">${c.kind === "マスターズ" ? "レース" : "開催"}<select id="evPick">${c.list.map(x => `<option value="${E(x.id)}"${x === e ? " selected" : ""}>${E(x.name)}</option>`).join("")}</select></label>
+        <div class="aff-box"><div><strong style="font-size:17px;">${E(e.course)}</strong><div class="muted">${E(e.cond || "")}</div><div class="muted">${mdText(e.start)}〜${mdText(e.end)}</div></div><span class="tag ok" style="flex:none;">${evState(e)}</span></div>
+        <div class="tag-row" style="margin-bottom:8px;">${c.reds.map(r => `<span class="tag red">赤因子: ${r}</span>`).join("")}</div>
+        ${e.goal ? `<p class="muted" style="margin:0 0 8px;">目標ステータス: ${E(e.goal)}</p>` : ""}
+        ${e.note ? `<p class="muted" style="margin:0 0 12px;">${E(e.note)}</p>` : ""}`;
+      byId("evUma").innerHTML = `${mine.length ? `<optgroup label="このイベントのおすすめ">${mine.map(p => `<option value="${E(pickKey(p))}"${pickKey(p) === chosen ? " selected" : ""}>${E(optText(p))}</option>`).join("")}</optgroup>` : `<option value="">おすすめの持ち馬がいません</option>`}
+        <optgroup label="ほかの持ち馬">${others.map(n => `<option value="${E(n)}"${n + "|" === chosen ? " selected" : ""}>${E(n)}</option>`).join("")}</optgroup>`;
+    }
+    const parentsHtml = b => `父 <strong>${escapeHtml(b.a)}</strong>（${b.ag.map(escapeHtml).join(" × ")}）<br>母 <strong>${escapeHtml(b.b)}</strong>（${b.bg.map(escapeHtml).join(" × ")}）`;
+    // 配合のまとめ: 登録した因子から選ぶ親と、相性で選ぶ父母
+    function renderMix(c) {
+      const E = escapeHtml, T = baseName(c.uma), out = byId("mixSum");
+      if (!T) { out.innerHTML = `<div class="muted">上で育てるウマ娘を選ぶと、父・母と相性の点数が出ます。</div>`; return; }
+      const b = mainPlan && mainPlan.uma === T && mainPlan.key === state.sup.noUma.join() ? mainPlan : bestPlan(T);
+      const r = regPlan(T, c.reds, c.styles), p = c.own || { name: c.uma, style: c.styles };
+      const who = q => `${q.fr ? "フレンド" : "自分"}の <strong>${E(q.x.name)}</strong>（青${E(q.x.blueStat || "")}★${q.x.blueStar || 3}${q.x.red ? `・赤${E(q.x.red)}` : ""}${q.x.grand ? `・祖父母 ${E(q.x.grand)}` : ""}）`;
+      const fr = r && r.p.find(q => q.fr && q.x.trainerId), reg = r && r.fit;
+      out.innerHTML = `
+        <div style="margin-bottom:10px;"><strong style="font-size:17px;">${E(p.name)}</strong>${p.outfit ? ` <span class="muted">${E(p.outfit)}</span>` : ""}
+          <div class="tag-row" style="margin-top:4px;">${c.styles.map(s => `<span class="tag blue">${E(s)}</span>`).join("")}${p.star ? `<span class="tag">おすすめ度 ${"★".repeat(p.star)}${"☆".repeat(5 - p.star)}</span>` : ""}</div></div>
+        ${reg ? `<div class="list-item" style="margin-bottom:10px;"><strong>今ある因子で組むなら</strong><div class="muted">親1 ${who(r.p[0])}<br>親2 ${who(r.p[1])}</div>
+          <div class="tag-row">${r.p.flatMap(q => q.why).map(w => `<span class="tag red">${E(w)}</span>`).join("")}${r.pt !== null ? `<span class="tag ok">相性 ${rankOf(r.pt)} ${r.pt}点</span>` : ""}${fr ? `<button class="btn-secondary btn-sm" onclick="copyText('${E(fr.x.trainerId)}', 'IDをコピーしました')">フレンドのIDコピー</button>` : ""}</div></div>`
+        : state.mine.length || state.friends.length ? `<div class="muted" style="margin-bottom:10px;">登録した因子に、この条件に合う赤因子（${[...c.reds, ...c.styles].map(E).join("・")}）の組み合わせがありません。</div>` : ""}
+        ${b ? `<div class="list-item"><strong>新しく親を育てるなら</strong><div class="muted">${parentsHtml(b)}</div><div class="tag-row"><span class="tag ok">相性 ${rankOf(b.s)} ${b.s}点</span></div></div>` : `<div class="muted">このウマ娘の相性は計算できません。名前か、「持ってる」タブのチェックを確認してください。</div>`}`;
+    }
+    function renderOthers(c) {
+      const E = escapeHtml, { e, own } = c, out = byId("eventBody"), chosen = own ? pickKey(own) : "";
+      const mine = e.picks.filter(p => !pickMissing(p)), lack = e.picks.filter(pickMissing), rest = mine.filter(p => pickKey(p) !== chosen);
+      const rows = l => `<div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">${l.map(p => evRow(p, e.picks.indexOf(p))).join("")}</div>`;
+      out.innerHTML = `<div class="muted">おすすめ${e.picks.length}人のうち ${mine.length}人を持っています。</div>
+        ${rest.length ? rows(rest) : ""}
+        ${lack.length ? `<details style="margin-top:16px;"><summary>持っていないおすすめ ${lack.length}人</summary>${rows(lack)}</details>` : ""}
+        <p class="muted" style="margin:14px 0 0;">おすすめは攻略サイトの評価です。「今ある因子で組むなら」は、登録した殿堂入りとフレンド（1人まで）から、赤因子がレースの距離・バ場や脚質に合うか、青因子、相性の順に重みをつけて選んでいます。サポカは、攻略サイトの評価と凸数から手持ちを選び、一番弱い1枚をフレンド枠に替えています。カッコの中は、その父や母を育てるときの継承元です。衣装が違っても相性は同じです。</p>`;
+      function evRow(p, i) {
+        const off = pickMissing(p), b = off ? null : bestPlan(baseName(p.name));
+        return `<div class="list-item"${off ? ' style="opacity:.6"' : ""}>
+          <div class="list-top"><div><strong style="font-size:17px;">${E(p.name)}</strong>${p.outfit ? ` <span class="muted">${E(p.outfit)}</span>` : ""}
+            <div class="tag-row" style="margin-top:4px;">${(p.style || []).map(s => `<span class="tag blue">${E(s)}</span>`).join("")}${p.star ? `<span class="tag">おすすめ度 ${"★".repeat(p.star)}${"☆".repeat(5 - p.star)}</span>` : ""}</div></div>
+            <button class="btn-secondary btn-sm" data-evmiss="${i}" style="flex:none;">${off ? "戻す" : "持ってない"}</button></div>
+          ${b ? `<div class="muted">${parentsHtml(b)}</div><div class="tag-row"><span class="tag ok">相性 ${rankOf(b.s)} ${b.s}点</span></div>` : ""}
+          ${off ? "" : `${evDeckHtml(e, p, false)}<button class="btn-primary btn-sm" data-evsel="${i}">この子を選ぶ</button>`}
+        </div>`;
+      }
+    }
+    // イベント画面で育成するウマ娘。選んでいない・持っていないときは、持っているおすすめの先頭
+    function evOwnPick(e) {
+      const has = p => !pickMissing(p);
+      const key = (state.sup.evUma || "").trim(), n = baseName(key.split("|")[0]);
+      const mine = e.picks.filter(has);
+      const p = mine.find(x => pickKey(x) === key) || mine.find(x => n && baseName(x.name) === n)
+        || (n && !state.sup.noUma.includes(n) ? { name: n } : null) || mine[0];
+      if (!p) return null;
+      const st = state.sup.evStyle, first = (p.style && p.style[0]) || state.sup.style || "先行";
+      return { ...p, style: [...new Set([st || first, ...(st ? [] : p.style || [])])] };
+    }
+    // 借りるカードと、対戦用・評価用の切り替え
+    function setFriend(el) {
+      if (el.value) state.sup.evFriend[el.dataset.friend] = el.value; else delete state.sup.evFriend[el.dataset.friend];
+      saveState(); renderPlan();
+    }
+    function setGoal(v) { state.sup.goal = v; saveState(); renderPlan(); }
+    byId("planKinds").addEventListener("click", ev => {
+      const k = ev.target.closest("[data-kind]")?.dataset.kind;
+      if (!k) return;
+      // 初めて「自由」にしたときは、今見ていたウマ娘と条件を引き継ぐ
+      if (k === FREE && !byId("targetUma").value.trim()) {
+        const c = cur();
+        byId("targetUma").value = baseName(c.uma); byId("targetDist").value = c.dist; state.sup.style = c.style;
+        readPrefs();
+      }
+      state.sup.evKind = k; state.sup.evStyle = "";
+      saveState(); renderPlan();
+    });
+    byId("evHead").addEventListener("change", ev => {
+      if (ev.target.id !== "evPick") return;
+      state.sup.evStyle = ""; state.sup.ev = ev.target.value;
+      saveState(); renderPlan();
+    });
+    byId("evUma").onchange = ev => { state.sup.evUma = ev.target.value; state.sup.evStyle = ""; saveState(); renderPlan(); };
+    ["targetUma", "targetDist", "targetBlue", "targetWhite"].forEach(id => byId(id).addEventListener("change", () => { readPrefs(); renderPlan(); }));
+    byId("eventBody").addEventListener("click", ev => {
+      const b = ev.target.closest("button"), e = cur().e;
+      const p = b && e && e.picks[b.dataset.evsel ?? b.dataset.evmiss];
+      if (!p) return;
+      if (b.dataset.evsel) {
+        state.sup.evUma = pickKey(p); state.sup.evStyle = "";
+        saveState(); renderPlan(); byId("mixCard").scrollIntoView({ block: "start" });
+        return;
+      }
+      const k = pickKey(p), s = state.sup, n = baseName(p.name), o = pickOut(p);
+      if (pickMissing(p)) { s.noPick = s.noPick.filter(x => x !== k); if (o) setOut(o, true); else s.noUma = s.noUma.filter(x => x !== n); }
+      else if (o && !(p.outfit || "").startsWith("覚醒")) setOut(o, false);
+      else s.noPick = [...s.noPick, k];
+      saveState();
+      renderPlan();
+      renderOwn();
+    });
+
+    const allScenarios = () => [...DATA.scenarios, ...state.sup.custom.filter(c => !DATA.scenarios.some(d => d.id === c.id))];
+    const curScenario = () => allScenarios().find(s => s.id === state.sup.scenario) || DATA.scenarios[0];
+
+    function tierOf(scn, id) {
+      const t = (scn && scn.tiers) || {};
+      return ["S", "A", "B"].find(k => (t[k] || []).includes(id)) || "";
+    }
+    function buildDeck(scn, dist, style, uma) {
+      const cards = [...DATA.cards, ...(scn.cards || [])];
+      const find = id => cards.find(c => c.id === id);
+      const required = scn.required || [];
+      const T = baseName(uma === undefined ? state.prefs.targetUma : uma);
+      const listed = scn.decks?.[dist]?.[style];
+      const types = scn.templates?.[dist] || (["中距離", "長距離"].includes(dist) ? DEF_LONG : DEF_SHORT);
+      let slots = listed ? listed.map(id => ({ want: find(id), type: find(id)?.type })) : types.map(type => ({ type }));
+      // 必須カードを同じタイプの枠に入れる（なければ最後の枠）
+      if (!listed) required.map(find).filter(Boolean).forEach(c => {
+        const s = slots.find(x => x.type === c.type && !x.want) || [...slots].reverse().find(x => !x.want);
+        if (s) { s.want = c; s.type = c.type; }
+      });
+      const used = new Set();
+      let rented = false;
+      const blocked = c => T && baseName(c.name) === T;
+      // 優先順：凸数 > 攻略サイトの強さ（S/A）> シナリオのリンクカード > 脚質・距離が合う（指定・スキルの向き）> 攻略サイトの編成表 > 元からの一覧
+      const cardScore = c => (lbOf(c.id) || 0) * 100 + ({ S: 60, A: 35 }[tierOf(scn, c.id)] || 0) + ((scn.prefer || []).includes(c.id) ? 30 : 0)
+        + (c.style === style || (c.aptStyle || []).includes(style) ? 10 : 0)
+        + (c.dist === dist || (c.aptDist || []).includes(dist) ? 10 : 0) + (c.opt ? 0 : 2);
+      const isMust = s => !!s.want && required.includes(s.want.id);
+      [...slots.filter(isMust), ...slots.filter(s => !isMust(s))].forEach(s => {
+        if (!s.want || used.has(s.want.name)) return;
+        const must = required.includes(s.want.id);
+        if (must) {
+          // 必須カードは必ず入れる。持っていなければレンタルにする（レンタルの切り替えに関係なく）
+          if (cardMissing(s.want.id)) { if (rented) return; rented = s.rent = true; }
+          s.card = s.want; used.add(s.want.name); return;
+        }
+        if (blocked(s.want)) return;
+        // 凸数がわかっているときは、ほかのカードと比べて後で選ぶ（凸の多さ→脚質・距離の合い方の順）
+        if (!cardMissing(s.want.id) && lbOf(s.want.id) !== null) return;
+        if (cardMissing(s.want.id)) {
+          if (!state.sup.rent || rented) return;
+          rented = s.rent = true;
+        }
+        s.card = s.want;
+        used.add(s.want.name);
+      });
+      slots.forEach(s => {
+        if (s.card) return;
+        const fit = c => cardScore(c) + (s.want && c.id === s.want.id ? 15 : 0);
+        const typeOk = c => s.type === "自由" ? c.type !== "友人" && c.type !== "グループ" : c.type === s.type;
+        s.card = cards.filter(c => typeOk(c) && !used.has(c.name) && !blocked(c)
+          && !cardMissing(c.id)
+          && (c.type !== "友人" || required.includes(c.id) || (scn.friends || []).includes(c.id))
+          && (!c.style || c.style === style) && (!c.dist || c.dist === dist))
+          .sort((a, b) => fit(b) - fit(a))[0];
+        if (s.card) used.add(s.card.name);
+      });
+      // それでも空いた枠は、このシナリオのタイプ構成にあるほかのタイプから凸の多いカードで埋める（6枠を空けない）
+      const sameScore = cardScore;
+      const okTypes = [...new Set(types.filter(t => t !== "友人" && t !== "グループ" && t !== "自由"))];
+      slots.forEach(s => {
+        if (s.card) return;
+        const pool = cards.filter(c => !used.has(c.name) && !blocked(c) && !cardMissing(c.id)
+          && c.type !== "友人" && c.type !== "グループ"
+          && (!c.style || c.style === style) && (!c.dist || c.dist === dist));
+        const pick = (okTypes.length ? pool.filter(c => okTypes.includes(c.type)) : []).sort((a, b) => sameScore(b) - sameScore(a))[0]
+          || pool.sort((a, b) => sameScore(b) - sameScore(a))[0];
+        if (pick) { s.card = pick; s.sub = true; used.add(pick.name); }
+      });
+      const lacking = required.map(find).filter(c => c && !slots.some(s => s.card && s.card.id === c.id && !s.rent));
+      return { slots, listed: !!listed, required, lacking };
+    }
+
+    const GATE = [["#fff", "#111"], ["#1a1a1a", "#fff"], ["#d9222a", "#fff"], ["#1f5fc4", "#fff"], ["#ffd92e", "#111"], ["#1c9a4b", "#fff"]];
+    function renderSupport(c) {
+      const scn = curScenario(), { dist, style } = c, simple = !c.e && !isScore();
+      byId("supTitle").textContent = `サポカ編成（${isScore() ? "評価用" : style}）`;
+      byId("supRent").checked = state.sup.rent;
+      byId("btnDelScenario").classList.toggle("hidden", DATA.scenarios.some(s => s.id === scn.id));
+      byId("supGoal").innerHTML = simple ? goalSeg() : "";
+      byId("supRentWrap").classList.toggle("hidden", !simple);
+      byId("supNoteWrap").classList.toggle("hidden", !simple);
+      if (!simple) {
+        byId("supDeck").innerHTML = evDeckHtml(c.e || { id: "sup", dist, dists: [dist] }, { name: c.uma, style: [style] }, true);
+        return;
+      }
+      const d = buildDeck(scn, dist, style, c.uma);
+      byId("supDeck").innerHTML = d.slots.map((s, i) => {
+        const [bg, fg] = GATE[i] || GATE[0], c = s.card;
+        const no = `<span class="deck-no" style="background:${bg};color:${fg}">${i + 1}</span>`;
+        if (!c) return `<div class="deck-row">${no}<div><strong>${escapeHtml(s.type)}枠が空き</strong><div class="muted">持ってるサポカに使える${escapeHtml(s.type)}がありません。「持ってる」タブで追加するか、レンタルを使ってください。</div></div><span></span></div>`;
+        const tags = [
+          `<span class="tag blue">${escapeHtml(c.type)}</span>`,
+          d.required.includes(c.id) ? `<span class="tag ok">必須</span>` : "",
+          tierOf(scn, c.id) ? `<span class="tag ok">強さ${tierOf(scn, c.id)}</span>` : "",
+          s.rent ? `<span class="tag red">レンタル</span>` : "",
+          !s.rent && lbOf(c.id) !== null ? `<span class="tag">${lbOf(c.id)}凸</span>` : "",
+          s.want && s.want.id !== c.id ? `<span class="tag">${escapeHtml(s.want.name)}の代わり</span>` : "",
+          s.sub && !s.want ? `<span class="tag red">${escapeHtml(s.type)}枠の代わり</span>` : ""
+        ].join("");
+        return `<div class="deck-row">${no}<div><strong>${escapeHtml(c.name)}</strong>${c.title ? `<div class="muted">${escapeHtml(c.title)}</div>` : ""}<div class="tag-row">${tags}</div></div>${s.rent ? "<span></span>" : `<button class="btn-secondary btn-sm" data-miss="${escapeHtml(c.id)}">持ってない</button>`}</div>`;
+      }).join("");
+
+      const T = c.uma, budget = scn.budget?.[dist];
+      const isNew = scn.id === DATA.scenarios[0]?.id;
+      byId("supNote").innerHTML = [
+        `<strong>シナリオ：${escapeHtml(scn.name)}</strong>${isNew ? "（いま一番新しいシナリオ）" : ""}${scn.released ? `　${escapeHtml(scn.released)}から` : ""}`,
+        scn.note && escapeHtml(scn.note),
+        d.required.length && `必須：${d.required.map(id => (DATA.cards.find(c => c.id === id) || (scn.cards || []).find(c => c.id === id) || { name: id }).name).map(escapeHtml).join("・")}（どの編成にも必ず入れます）`,
+        d.lacking.length && `<strong>${d.lacking.map(c => escapeHtml(c.name)).join("・")}を持っていないので、フレンドから借りる前提（レンタル）にしています。</strong>${scn.requiredNote ? escapeHtml(scn.requiredNote) : ""}`,
+        d.slots.some(s => s.sub) && "タイプ構成どおりのカードが足りない枠は、同じシナリオで使うほかのタイプから凸の多いカードを入れています。",
+        "選ぶ順番：凸の多いカード → 攻略サイトで強いと言われるカード（強さS・A）→ 脚質・距離に合うカード。" + (d.listed ? "攻略サイトの編成表も参考にしています。" : "この条件の掲載編成はないので、6枠のタイプ構成から組んでいます。"),
+        scn.tierNote && `強さS・A：${escapeHtml(scn.tierNote)}`,
+        T && `育成ウマ娘（${escapeHtml(T)}）と同じキャラのサポカは外しています。`,
+        budget && `<strong>無課金・微課金向け</strong><br>${escapeHtml(budget)}`,
+        DATA.updated && `データ更新日: ${escapeHtml(DATA.updated)}`
+      ].filter(Boolean).map(x => `<p style="margin:0 0 8px;">${x}</p>`).join("");
+    }
+
+    byId("supGoal").addEventListener("click", e => { const g = e.target.closest("[data-goal]"); if (g) setGoal(g.dataset.goal); });
+    byId("supDeck").addEventListener("change", e => {
+      if (e.target.dataset.friend) setFriend(e.target);
+      else if (e.target.dataset.lb) setLb(e.target);
+    });
+    byId("supDeck").addEventListener("click", e => {
+      const g = e.target.closest("[data-goal]");
+      if (g) { setGoal(g.dataset.goal); byId("supCard").querySelector(`[data-goal="${g.dataset.goal}"]`)?.focus({ preventScroll: true }); return; }
+      const id = e.target.closest("[data-miss]")?.dataset.miss;
+      if (!id) return;
+      const before = { missing: [...state.sup.missing], have: [...state.sup.have] }, c = DATA.cards.find(x => x.id === id);
+      setCardOwned(id, false);
+      saveState();
+      renderPlan();
+      renderOwn();
+      toast(`${c ? c.name : "このサポカ"}のチェックを外しました`, () => { Object.assign(state.sup, before); saveState(); renderPlan(); renderOwn(); });
+    });
+    byId("supScenario").onchange = e => { state.sup.scenario = e.target.value; saveState(); renderPlan(); };
+    byId("supStyle").onchange = e => { state.sup[cur().e ? "evStyle" : "style"] = e.target.value; saveState(); renderPlan(); };
+    byId("supRent").onchange = e => { state.sup.rent = e.target.checked; saveState(); renderPlan(); };
+    byId("btnSupReset").onclick = () => goOwn("c");
+
+    // ===== 持ってるウマ娘・サポカ =====
+    // 保存の形はこれまでどおり「持ってない一覧」（noUma・missing）。画面ではチェックが付いている＝持ってる
+    const ownNames = () => [...(AFF.names.length ? AFF.names : Object.keys(DATA.relations || {}))].sort((a, b) => a.localeCompare(b, "ja"));
+    const kata = s => s.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 96));
+    const hit = (s, q) => !q || String(s || "").includes(q) || String(s || "").includes(kata(q));
+    const ownU = () => ownKind === "u";
+    const outById = id => outs().find(o => o.id === id);
+    // 衣装の一覧がない古いdata.jsonのときは、キャラ名で1件ずつ出す
+    const umaRows = () => outs().length ? outs() : ownNames().map(n => ({ id: n, name: n, o: "" }));
+    const rowMissing = o => outs().length ? outMissing(o) : state.sup.noUma.includes(o.id);
+    const noList = () => ownU() ? umaRows().filter(rowMissing).map(o => o.id) : cardNoList();
+    const byName = (a, b) => a.name.localeCompare(b.name, "ja");
+    function setOwn(id, on) {
+      if (!ownU()) return setCardOwned(id, on);
+      if (outs().length) return setOut(outById(id), on);
+      const s = state.sup;
+      s.noUma = on ? s.noUma.filter(n => n !== id) : [...new Set([...s.noUma, id])];
+      s.parents = (s.parents || ["", ""]).map(p => s.noUma.includes(p) ? "" : p);
+    }
+    function ownVisible() {
+      const q = byId("ownQ").value.trim(), no = noList();
+      let a = ownU() ? umaRows().filter(o => (ownFilter !== "alt" || o.o !== "通常") && (hit(o.name, q) || hit(o.o, q) || hit(o.t, q))).sort(byName).map(o => o.id)
+        : DATA.cards.filter(c => (ownType === "all" || c.type === ownType) && (hit(c.name, q) || hit(c.title, q))).sort(byName).map(c => c.id);
+      if (ownFilter === "yes" || ownFilter === "no") a = a.filter(x => no.includes(x) === (ownFilter === "no"));
+      return a;
+    }
+    function renderOwn() {
+      const ok = dataStatus === "ok", names = ownNames(), E = escapeHtml;
+      if (!ok) { byId("ownList").innerHTML = `<div class="muted">${dataMsg()}</div>`; return; }
+      const u = ownKind === "u", no = noList();
+      const rows = umaRows(), haveU = rows.filter(o => !rowMissing(o)).length, haveN = names.filter(n => !state.sup.noUma.includes(n)).length, haveC = DATA.cards.filter(c => !cardMissing(c.id)).length;
+      byId("okUma").textContent = `ウマ娘 ${haveU}/${rows.length}`;
+      byId("okCard").textContent = `サポカ ${haveC}/${DATA.cards.length}`;
+      byId("okUma").setAttribute("aria-pressed", u);
+      byId("okCard").setAttribute("aria-pressed", !u);
+      const have = u ? haveU : haveC, tot = u ? rows.length : DATA.cards.length;
+      byId("ownCount").innerHTML = `<strong>${have}</strong><span>/ ${tot}${u ? (outs().length ? "着" : "人") : "枚"} 持ってる${u && outs().length ? `（キャラは ${haveN}/${names.length}人）` : ""}</span>`;
+      byId("ownMeter").style.width = (tot ? have / tot * 100 : 0) + "%";
+      byId("ownQ").placeholder = u ? "名前・衣装で検索（ひらがなでも可）" : "キャラ名・二つ名で検索";
+      byId("ownTypes").classList.toggle("hidden", u);
+      byId("ownTypes").innerHTML = ["all", ...TYPES].map(t => `<button data-t="${t}" aria-pressed="${ownType === t}">${t === "all" ? "全タイプ" : t}</button>`).join("");
+      byId("ownFilter").innerHTML = [["all", "すべて"], ["yes", "チェックあり"], ["no", "チェックなし"], ...(u && outs().length ? [["alt", "別衣装だけ"]] : [])].map(([v, l]) => `<button data-of="${v}" aria-pressed="${ownFilter === v}">${l}</button>`).join("");
+      const vis = ownVisible();
+      byId("ownAll").textContent = `表示中の${vis.length}件をチェック`;
+      byId("ownNone").textContent = "表示中のチェックを外す";
+      byId("ownAll").disabled = !vis.some(x => no.includes(x));
+      byId("ownNone").disabled = !vis.some(x => !no.includes(x));
+      byId("ownList").className = "ck" + (u ? "" : " cards");
+      byId("ownList").innerHTML = vis.length ? vis.map(x => {
+        const on = !no.includes(x);
+        if (u) { const o = outById(x) || { name: x }; return `<button data-ow="${E(x)}" aria-pressed="${on}"><span class="nm">${E(o.name)}${o.o ? `<small>${E(o.o)}${o.t ? `［${E(o.t)}］` : ""}</small>` : ""}</span></button>`; }
+        const c = DATA.cards.find(y => y.id === x);
+        return `<div class="own-row"><button data-ow="${E(x)}" aria-pressed="${on}"><span class="nm">${E(c.name)}${c.title ? `<small>${E(c.title)}</small>` : ""}</span><span class="tag blue">${E(c.type)}</span></button>${on ? `<select class="lb" data-lb="${E(x)}" aria-label="${E(c.name)}の凸数">${lbOptions(lbOf(x))}</select>` : ""}</div>`;
+      }).join("") : `<div class="muted">見つかりません。</div>`;
+    }
+    function ownChanged() { saveState(); renderOwn(); renderPlan(); }
+    byId("ownList").addEventListener("click", e => {
+      const x = e.target.closest("[data-ow]")?.dataset.ow;
+      if (!x) return;
+      setOwn(x, noList().includes(x));
+      ownChanged();
+    });
+    // 凸数の登録
+    function setLb(el) {
+      if (el.value === "") delete state.sup.lb[el.dataset.lb]; else state.sup.lb[el.dataset.lb] = Number(el.value);
+      ownChanged();
+    }
+    byId("ownList").addEventListener("change", e => { if (e.target.dataset.lb) setLb(e.target); });
+    function bulkOwn(on) {
+      const before = { ...outSnap(), missing: [...state.sup.missing], have: [...state.sup.have] }, no = noList();
+      const ch = ownVisible().filter(x => no.includes(x) === on);
+      ch.forEach(x => setOwn(x, on));
+      ownChanged();
+      toast(on ? `${ch.length}件にチェックを付けました` : `${ch.length}件のチェックを外しました`, () => { Object.assign(state.sup, before); ownChanged(); });
+    }
+    byId("ownAll").onclick = () => bulkOwn(true);
+    byId("ownNone").onclick = () => bulkOwn(false);
+    document.querySelectorAll("[data-ok]").forEach(b => b.onclick = () => { if (ownKind !== b.dataset.ok) { ownKind = b.dataset.ok; byId("ownQ").value = ""; if (ownFilter === "alt") ownFilter = "all"; } renderOwn(); });
+    byId("ownQ").addEventListener("input", renderOwn);
+    byId("ownTypes").addEventListener("click", e => { const t = e.target.closest("[data-t]")?.dataset.t; if (t) { ownType = t; renderOwn(); } });
+    byId("ownFilter").addEventListener("click", e => { const f = e.target.closest("[data-of]")?.dataset.of; if (f) { ownFilter = f; renderOwn(); } });
+
+    // ===== シナリオ追加 =====
+    const typeOptions = sel => TYPES.map(t => `<option${t === sel ? " selected" : ""}>${t}</option>`).join("");
+    byId("btnAddScenario").onclick = () => {
+      byId("sName").value = byId("sReq").value = "";
+      byId("sReqType").innerHTML = typeOptions("友人");
+      [["sShort", DEF_SHORT], ["sLong", DEF_LONG]].forEach(([id, def]) => {
+        byId(id).innerHTML = def.map((t, i) => `<select aria-label="${i + 1}枠">${typeOptions(t)}</select>`).join("");
+      });
+      byId("scnModal").classList.add("open");
+    };
+    byId("btnCloseScn").onclick = () => byId("scnModal").classList.remove("open");
+    byId("btnSaveScn").onclick = () => {
+      const name = byId("sName").value.trim();
+      if (!name) return toast("シナリオ名を入力してください");
+      const read = id => [...byId(id).querySelectorAll("select")].map(s => s.value);
+      const short = read("sShort"), long = read("sLong"), id = "c" + Date.now(), req = byId("sReq").value.trim();
+      const scn = { id, name, note: "", required: [], templates: { 短距離: short, マイル: short, 中距離: long, 長距離: long, ダート: short } };
+      if (req) {
+        scn.cards = [{ id: id + "r", name: req, title: "", type: byId("sReqType").value }];
+        scn.required = [id + "r"];
+      }
+      state.sup.custom.push(scn);
+      state.sup.scenario = id;
+      saveState();
+      renderPlan();
+      byId("scnModal").classList.remove("open");
+      toast("シナリオを追加しました");
+    };
+    byId("btnDelScenario").onclick = () => {
+      const scn = curScenario();
+      if (!confirm(`「${scn.name}」を削除しますか？`)) return;
+      state.sup.custom = state.sup.custom.filter(c => c.id !== scn.id);
+      state.sup.scenario = DATA.scenarios[0].id;
+      saveState();
+      renderPlan();
+    };
+    byId("btnCopyData").onclick = () => {
+      const t = new Date(), p = n => String(n).padStart(2, "0");
+      const mine = state.sup.custom.filter(c => !DATA.scenarios.some(d => d.id === c.id)).reverse();
+      copyText(JSON.stringify({ ...DATA, updated: `${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}`, scenarios: [...mine, ...DATA.scenarios] }, null, 1), "コピーしました");
+    };
+
+    // 初期描画
+    applyPrefsToInputs();
+    renderPlan();
+    renderFactors();
+    loadData();
+  </script>
+</body>
+</html>
