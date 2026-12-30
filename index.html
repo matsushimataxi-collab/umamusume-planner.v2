@@ -1671,7 +1671,8 @@
       const scn = curScenario(), T = baseName(uma), req = scn.required || [], dists = e.dists || [e.dist];
       const cards = [...DATA.cards, ...(scn.cards || [])], find = id => cards.find(c => c.id === id);
       const newest = scn.id === DATA.scenarios[0]?.id;
-      const types = (newest && e.types) || scn.templates?.[e.dist] || (["中距離", "長距離"].includes(e.dist) ? DEF_LONG : DEF_SHORT);
+      // シナリオでタイプ構成が決まっている（types）ときは、レースに関係なくそれで組む
+      const types = scn.types || (newest && e.types) || scn.templates?.[e.dist] || (["中距離", "長距離"].includes(e.dist) ? DEF_LONG : DEF_SHORT);
       const slots = types.map(type => ({ type }));
       const rate = c => evRate(e, scn, style, c, score);
       const val = c => rate(c) * LB_RATE[lbOf(c.id) ?? 4];
@@ -1740,6 +1741,7 @@
         <div class="guide"><b>フレンド枠</b>　${why}${alt.length ? `<br>見つからないとき: ${alt.map(c => E(cardText(c))).join("、")}` : ""}</div>
         ${d.mustRent ? "" : `<label>フレンドから借りるカードを選ぶ<select data-friend="${E(friendKey(e))}"><option value="">おまかせ（一番弱い枠を強くする）</option>${TYPES.filter(t => !isGroupType(t)).map(t => { const l = d.all.filter(c => c.type === t); return l.length ? `<optgroup label="${t}">${l.map(c => `<option value="${E(c.id)}"${state.sup.evFriend[friendKey(e)] === c.id ? " selected" : ""}>${E(cardText(c))}</option>`).join("")}</optgroup>` : ""; }).join("")}</select></label>`}
         ${d.unknown ? `<div class="hint">凸数が未登録のカードは完凸として比べています。右の欄で凸数を選ぶと、一番弱い枠が正しく決まります。</div>` : ""}
+        ${d.scn.types && d.scn.typesNote ? `<div class="muted">${E(d.scn.typesNote)}${d.slots.some(s => s.sub) ? "（手持ちが足りず、そろっていない枠があります）" : ""}</div>` : ""}
         <div class="muted">${E(d.scn.name.replace(/（.*$/, ""))}シナリオ。カードの評価: ${E(isScore() ? DATA.evalSource || "" : e.cardSource || "")}。</div>
         ${isScore() ? `<div class="guide"><b>評価を上げるコツ</b><ol><li>5つのステータスを上限近くまで伸ばす。距離に関係なく、スタミナも点になります。</li><li>余ったスキルPtは使い切る。出ない距離やコースのスキルも点になります。</li><li>継承した固有スキルは、本人の固有より点が低めです。</li></ol>この編成は点数用なので、対戦では必要な加速スキルが足りないことがあります。</div>` : ""}`;
     }
@@ -1915,10 +1917,16 @@
       const required = scn.required || [];
       const T = baseName(uma === undefined ? state.prefs.targetUma : uma);
       const listed = scn.decks?.[dist]?.[style];
-      const types = scn.templates?.[dist] || (["中距離", "長距離"].includes(dist) ? DEF_LONG : DEF_SHORT);
-      let slots = listed ? listed.map(id => ({ want: find(id), type: find(id)?.type })) : types.map(type => ({ type }));
+      const fixed = Array.isArray(scn.types) && scn.types.length === 6;
+      const types = fixed ? scn.types : scn.templates?.[dist] || (["中距離", "長距離"].includes(dist) ? DEF_LONG : DEF_SHORT);
+      let slots = listed && !fixed ? listed.map(id => ({ want: find(id), type: find(id)?.type })) : types.map(type => ({ type }));
+      // タイプ構成が決まっているシナリオでは、攻略サイトの編成表のカードは同じタイプの枠にだけ入れる
+      if (fixed && listed) listed.map(find).filter(Boolean).forEach(c => {
+        const s = slots.find(x => !x.want && x.type === c.type);
+        if (s) s.want = c;
+      });
       // 必須カードを同じタイプの枠に入れる（なければ最後の枠）
-      if (!listed) required.map(find).filter(Boolean).forEach(c => {
+      if (!listed || fixed) required.map(find).filter(c => c && !slots.some(x => x.want && x.want.id === c.id)).forEach(c => {
         const s = slots.find(x => x.type === c.type && !x.want) || [...slots].reverse().find(x => !x.want);
         if (s) { s.want = c; s.type = c.type; }
       });
@@ -1959,6 +1967,15 @@
           .sort((a, b) => fit(b) - fit(a))[0];
         if (s.card) used.add(s.card.name);
       });
+      // タイプ構成が決まっているシナリオで、そのタイプの手持ちがない枠は、まだ借りていなければフレンドから借りる
+      if (fixed) slots.forEach(s => {
+        if (s.card || rented) return;
+        const pick = cards.filter(c => c.type === s.type && !used.has(c.name) && !blocked(c)
+          && (c.type !== "友人" || required.includes(c.id) || (scn.friends || []).includes(c.id))
+          && (!c.style || c.style === style) && (!c.dist || c.dist === dist))
+          .sort((a, b) => cardScore(b) - cardScore(a))[0];
+        if (pick) { s.card = pick; s.rent = true; rented = true; used.add(pick.name); }
+      });
       // それでも空いた枠は、このシナリオのタイプ構成にあるほかのタイプから凸の多いカードで埋める（6枠を空けない）
       const sameScore = cardScore;
       const okTypes = [...new Set(types.filter(t => t !== "友人" && t !== "グループ" && t !== "自由"))];
@@ -1972,7 +1989,7 @@
         if (pick) { s.card = pick; s.sub = true; used.add(pick.name); }
       });
       const lacking = required.map(find).filter(c => c && !slots.some(s => s.card && s.card.id === c.id && !s.rent));
-      return { slots, listed: !!listed, required, lacking };
+      return { slots, listed: !!listed, required, lacking, fixed };
     }
 
     const GATE = [["#fff", "#111"], ["#1a1a1a", "#fff"], ["#d9222a", "#fff"], ["#1f5fc4", "#fff"], ["#ffd92e", "#111"], ["#1c9a4b", "#fff"]];
@@ -2010,6 +2027,8 @@
       byId("supNote").innerHTML = [
         `<strong>シナリオ：${escapeHtml(scn.name)}</strong>${isNew ? "（いま一番新しいシナリオ）" : ""}${scn.released ? `　${escapeHtml(scn.released)}から` : ""}`,
         scn.note && escapeHtml(scn.note),
+        d.fixed && scn.typesNote && `<strong>タイプ構成：</strong>${escapeHtml(scn.typesNote)}`,
+        d.fixed && d.slots.some(s => s.sub) && "<strong>手持ちとレンタルだけではタイプがそろわない枠があり、5タイプのボーナスが付かない編成になっています。</strong>",
         d.required.length && `必須：${d.required.map(id => (DATA.cards.find(c => c.id === id) || (scn.cards || []).find(c => c.id === id) || { name: id }).name).map(escapeHtml).join("・")}（どの編成にも必ず入れます）`,
         d.lacking.length && `<strong>${d.lacking.map(c => escapeHtml(c.name)).join("・")}を持っていないので、フレンドから借りる前提（レンタル）にしています。</strong>${scn.requiredNote ? escapeHtml(scn.requiredNote) : ""}`,
         d.slots.some(s => s.sub) && "タイプ構成どおりのカードが足りない枠は、同じシナリオで使うほかのタイプから凸の多いカードを入れています。",
