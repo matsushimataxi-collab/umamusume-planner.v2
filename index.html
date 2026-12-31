@@ -1418,6 +1418,27 @@
       return { g: g.slice(0, 2), others: g.slice(2, 7), s: g[0].s + g[1].s };
     }
 
+    // 登録した因子（自分・フレンド）から、そのウマ娘の子を探す
+    const regOf = n => [...state.mine.map(x => ({ x, fr: false })), ...state.friends.map(x => ({ x, fr: true }))].filter(q => baseName(q.x.name) === n);
+    // child を育てるときに親 P として使うなら、どの登録が良いか：その子の祖父母まで入れた相性（child・P・祖父母の3人）→評価点の順
+    function regRank(child, P) {
+      return regOf(P).map(q => {
+        const gs = parseWhites(q.x.grand).slice(0, 2).map(baseName);
+        return { ...q, gs, s: gs.reduce((t, g) => t + aff(child, P, g), 0), pt: Number(q.x.point) || 0 };
+      }).sort((a, b) => b.s - a.s || b.pt - a.pt || (Number(b.x.blueStar) || 0) - (Number(a.x.blueStar) || 0));
+    }
+    function regHtml(child, P, max, small) {
+      const E = escapeHtml, r = regRank(child, P);
+      if (!r.length) return small ? "" : `<div class="muted">登録した${E(P)}の因子はありません。</div>`;
+      const row = (q, i) => `<div style="padding:6px 0;${i ? "border-top:1px solid var(--border);" : ""}">
+        <div><span class="tag${q.fr ? "" : " blue"}" style="display:inline-block;">${q.fr ? "フレンド" : "自分"}</span>${i === 0 && r.length > 1 ? ` <span class="tag ok" style="display:inline-block;">おすすめ</span>` : ""}
+          <strong>${q.pt ? `評価点${q.pt.toLocaleString("ja-JP")}` : "評価点なし"}</strong></div>
+        <div class="muted">祖父母との相性＋${q.s}点・青${E(q.x.blueStat || "")}★${q.x.blueStar || 3}${q.x.red ? `・赤${E(q.x.red)}` : ""}${small ? "" : q.x.grand ? `・祖父母 ${E(q.x.grand)}` : "・祖父母 未登録"}${q.x.memo ? `・${E(q.x.memo)}` : ""}</div></div>`;
+      return `<div style="background:var(--surface-2);border-radius:10px;padding:4px 10px;margin:${small ? "4px 0" : "8px 0"};">
+        ${small ? "" : `<div class="muted" style="padding-top:4px;">登録した${E(P)}の因子（${r.length}）</div>`}
+        ${r.slice(0, max).map(row).join("")}${r.length > max ? `<div class="muted" style="padding:4px 0;">ほか${r.length - max}件</div>` : ""}</div>`;
+    }
+
     function renderIdeal() {
       const out = byId("idealResults");
       lastPlan = null;
@@ -1452,15 +1473,19 @@
       const wins = g1Count(plan);
       const total = base + wins * 3, need = 151 - total;
       const names = [...pool].sort((x, y) => x.localeCompare(y, "ja"));
-      const pick = (i, cur, ng) => `<label>${i ? "母" : "父"}を指定<select id="plan${i}" data-parent="${i}"><option value="">おまかせ</option>${names.filter(n => n !== ng).map(n => `<option value="${E(n)}"${n === cur ? " selected" : ""}>${E(n)}</option>`).join("")}</select></label>`;
-      const have = p => state.mine.some(x => baseName(x.name) === p) ? `<span class="tag blue">手持ちにあり</span>` : "";
+      // 選ぶ欄の名前の横に、本人との相性と、登録した因子の数・一番高い評価点を出す
+      const optText = n => { const r = regOf(n), top = Math.max(0, ...r.map(q => Number(q.x.point) || 0));
+        return `${n}　相性${one[n]}${r.length ? `・登録${r.length}${top ? `（評価点${top.toLocaleString("ja-JP")}）` : ""}` : ""}`; };
+      const pick = (i, cur, ng) => `<label>${i ? "母" : "父"}を指定<select id="plan${i}" data-parent="${i}"><option value="">おまかせ</option>${names.filter(n => n !== ng).map(n => `<option value="${E(n)}"${n === cur ? " selected" : ""}>${E(optText(n))}</option>`).join("")}</select></label>`;
+      const have = p => regOf(p).length ? `<span class="tag blue">登録した因子${regOf(p).length}</span>` : "";
       const noBtn = n => `<button class="btn-secondary btn-sm" data-no="${E(n)}" aria-label="${E(n)}を持ってない">持ってない</button>`;
       const side = (p, who) => `
         <div class="list-item">
           <div class="list-top"><div><span class="muted">${who}</span> <strong style="font-size:17px;">${E(p)}</strong></div>${noBtn(p)}</div>
           <div class="tag-row">${ptTag("本人と", one[p], true)}${have(p)}</div>
+          ${regHtml(T, p, 3)}
           <div class="muted">${who}を育てるときの継承元（${E(T)}の祖父母）</div>
-          <div class="plan-gp">${src[p].g.map(g => `<div><strong>${E(g.n)}</strong><div class="tag-row">${ptTag("相性", g.s, true)}</div>${noBtn(g.n)}</div>`).join("")}</div>
+          <div class="plan-gp">${src[p].g.map(g => `<div><strong>${E(g.n)}</strong><div class="tag-row">${ptTag("相性", g.s, true)}</div>${regHtml(p, g.n, 2, true)}${noBtn(g.n)}</div>`).join("")}</div>
           <div class="muted">代わりの候補: ${src[p].others.map(g => `${E(g.n)} ${g.s}点`).join("、")}</div>
         </div>`;
       const step = (n, p, g, who) => `
@@ -1480,7 +1505,7 @@
         ${step(1, a, src[a].g, "父")}${step(2, b, src[b].g, "母")}
         <div class="plan-step"><span class="rank-badge">3</span><div><strong>本人の${E(T)}を育てる</strong><div class="muted">継承: ${E(a)} × ${E(b)}</div></div></div>
         ${res.length > 1 ? `<div class="card-title" style="margin:18px 0 8px;">ほかの父母</div><div class="empty-actions" style="justify-content:flex-start;margin:0;">${res.slice(1, 6).map(r => `<button class="btn-secondary btn-sm" data-f="${E(r.a)}" data-m="${E(r.b)}" data-pair>${E(r.a)} × ${E(r.b)} ${rankOf(r.s)}${r.s}点</button>`).join("")}</div>` : ""}
-        <p class="muted" style="margin:14px 0 0;">「持ってない」を押すと、そのウマ娘のチェックを「持ってる」タブで外して選び直します。△は50点まで、○は51〜150点、◎は151点からです。有志が公開しているゲームデータをもとにした非公式の計算なので、最後は継承画面で確認してください。</p>`;
+        <p class="muted" style="margin:14px 0 0;">登録した因子は、その子の祖父母まで入れた相性（＋何点か）が高い順、同じなら評価点の高い順に並べて、一番上を「おすすめ」にしています。「持ってない」を押すと、そのウマ娘のチェックを「持ってる」タブで外して選び直します。△は50点まで、○は51〜150点、◎は151点からです。有志が公開しているゲームデータをもとにした非公式の計算なので、最後は継承画面で確認してください。</p>`;
       if (!state.sup.drill) mainPlan = { ...plan, uma: T, s: total, key: no.join() };
       renderG1(plan, base);
     }
