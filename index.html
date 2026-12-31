@@ -903,7 +903,15 @@
         container.innerHTML = emptyCardHtml(kind);
         return;
       }
-      container.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;">` + list.map((item, idx) => `
+      // 表示はウマ娘の名前順（同じ名前なら評価点の高い順→青★の多い順→登録の新しい順）。保存の順番は変えない
+      const star = r => Number((String(r || "").match(/([1-3])\s*$/) || [])[1] || 0);
+      const order = list.map((item, idx) => ({ item, idx })).sort((a, b) =>
+        String(a.item.name || "").localeCompare(String(b.item.name || ""), "ja")
+        || (Number(b.item.point) || 0) - (Number(a.item.point) || 0)
+        || (Number(b.item.blueStar) || 0) - (Number(a.item.blueStar) || 0)
+        || star(b.item.red) - star(a.item.red)
+        || a.idx - b.idx);
+      container.innerHTML = `<div style="display:flex;flex-direction:column;gap:8px;">` + order.map(({ item, idx }) => `
         <div class="list-item">
           <div class="list-top">
             <div>
